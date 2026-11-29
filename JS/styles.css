@@ -1,0 +1,586 @@
+/* ==========================================================================
+   Rota Financeira — Tela de Login
+   Fonte: Figma "RotaFinanceira_Prototipo" · frame Login (5:20740) · 1440 × 1024
+   ========================================================================== */
+
+/* ---------- Tokens (valores extraídos do Figma) ---------- */
+:root {
+  --cor-roxo: #5b21b6;          /* painel da marca e botão primário */
+  --cor-acento: #00d084;        /* eyebrow e link "Cadastre-se" */
+  --cor-verde-escuro: #123e2e;  /* texto de botões, checkbox */
+  --cor-verde-medio: #28684c;   /* "Esqueci minha senha" */
+  --cor-texto: #182f28;
+  --cor-texto-suave: #69776e;
+  --cor-texto-painel: #eaf0e5;
+  --cor-texto-painel-suave: #8daa96;
+  --cor-borda: #dfe5dc;
+  --cor-fundo: #f5f5ef;
+  --cor-superficie: #ffffff;
+  --cor-superficie-verde: #eaf0e5;
+  --cor-erro: #b42318;          /* não existe no Figma: estado de erro da validação */
+
+  --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --raio: 10px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1, h2, p, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-roxo);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout geral ---------- */
+.login {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--cor-fundo);
+}
+
+/* ==========================================================================
+   Painel da marca (Figma: "Proposta de valor" · 620 px)
+   ========================================================================== */
+.painel-marca {
+  display: flex;
+  flex: 0 0 min(620px, 43.05vw);
+  flex-direction: column;
+  gap: 32px;
+  padding: 44px 56px 36px;
+  background: var(--cor-roxo);
+  color: #ffffff;
+}
+
+.painel-marca__logo {
+  width: 129px;
+  height: 86px;
+  object-fit: cover;
+}
+
+.painel-marca__mensagem {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 32px;
+}
+
+.painel-marca__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cor-acento);
+}
+
+.painel-marca__titulo {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.13;
+  color: #ffffff;
+}
+
+.painel-marca__texto {
+  max-width: 440px;
+  font-size: 16px;
+  color: var(--cor-texto-painel);
+}
+
+.painel-marca__ilustracao {
+  height: 350px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.painel-marca__ilustracao img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.beneficios {
+  display: flex;
+  gap: 18px;
+}
+
+.beneficio {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.painel-marca__rodape {
+  margin-top: auto;
+  font-size: 11px;
+  color: var(--cor-texto-painel-suave);
+}
+
+/* ==========================================================================
+   Acesso à conta (Figma: "Acesso à conta")
+   ========================================================================== */
+.acesso {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 0;
+  padding: 44px clamp(24px, 6.95vw, 100px) 36px;
+}
+
+.acesso__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.acesso__chamada {
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.botao img {
+  width: 18px;
+  height: 18px;
+}
+
+.botao--texto {
+  background: transparent;
+  color: var(--cor-verde-escuro);
+}
+
+.botao--texto:hover {
+  background: rgba(18, 62, 46, 0.06);
+}
+
+.botao--primario {
+  width: 100%;
+  background: var(--cor-roxo);
+  color: #ffffff;
+}
+
+.botao--primario:hover {
+  background: #4c1a9a;
+}
+
+.botao--secundario {
+  width: 100%;
+  background: var(--cor-superficie);
+  border-color: var(--cor-borda);
+  color: var(--cor-verde-escuro);
+}
+
+.botao--secundario:hover {
+  border-color: #c4cec1;
+}
+
+/* ---------- Formulário ---------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(440px, 100%);
+}
+
+.boas-vindas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.boas-vindas__simbolo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--raio);
+  background: var(--cor-superficie-verde);
+}
+
+.boas-vindas__simbolo img {
+  width: 22px;
+  height: 22px;
+}
+
+.boas-vindas__titulo {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--cor-texto);
+}
+
+.boas-vindas__texto {
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+}
+
+/* Campos de 20 px entre si; os blocos seguintes somam 4 px para chegar aos 24 px do Figma */
+.credenciais {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.credenciais > .botao--primario,
+.credenciais > .separador,
+.credenciais > .botao--secundario,
+.credenciais > .cadastro {
+  margin-top: 4px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo__rotulo {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.entrada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 50px;
+  padding: 0 16px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  transition: border-color 0.15s ease;
+}
+
+.entrada:focus-within {
+  border-color: var(--cor-roxo);
+  outline: 2px solid var(--cor-roxo);
+  outline-offset: 2px;
+}
+
+.entrada__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+  color: var(--cor-texto);
+}
+
+.entrada__input::placeholder {
+  color: var(--cor-texto-suave);
+  opacity: 1;
+}
+
+.entrada__icone {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.entrada__acao {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.entrada__acao img {
+  width: 18px;
+  height: 18px;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.entrada__acao[aria-pressed="true"] img,
+.entrada__acao:hover img {
+  opacity: 1;
+}
+
+/* Estado de erro (validação em script.js) */
+.entrada.entrada--erro {
+  border-color: var(--cor-erro);
+}
+
+.campo__erro {
+  font-size: 12px;
+  color: var(--cor-erro);
+}
+
+/* ---------- Lembrar de mim / Esqueci minha senha ---------- */
+.preferencias {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.opcao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.opcao__input {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcao__caixa {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+}
+
+.opcao__caixa img {
+  display: none;
+  width: 13px;
+  height: 13px;
+}
+
+.opcao__input:checked + .opcao__caixa {
+  background: var(--cor-verde-escuro);
+  border-color: var(--cor-verde-escuro);
+}
+
+.opcao__input:checked + .opcao__caixa img {
+  display: block;
+}
+
+.opcao__input:focus-visible + .opcao__caixa {
+  outline: 2px solid var(--cor-roxo);
+  outline-offset: 2px;
+}
+
+.link-suave {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-verde-medio);
+  white-space: nowrap;
+}
+
+.link-suave:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Separador "ou" ---------- */
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.separador__linha {
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--cor-borda);
+}
+
+.separador__texto {
+  font-size: 11px;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Cadastre-se ---------- */
+.cadastro {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.cadastro__texto {
+  color: var(--cor-texto-suave);
+}
+
+.cadastro__link {
+  font-weight: 600;
+  color: var(--cor-acento);
+}
+
+.cadastro__link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Rodapé ---------- */
+.acesso__rodape {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font-size: 11px;
+  color: var(--cor-texto-suave);
+}
+
+.confianca {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.confianca img {
+  width: 13px;
+  height: 13px;
+}
+
+.links-legais {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+}
+
+.links-legais a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Responsivo (o Figma só define 1440 px; abaixo disso o painel se adapta)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .painel-marca {
+    padding-inline: 40px;
+  }
+
+  .painel-marca__titulo {
+    font-size: clamp(36px, 4.4vw, 48px);
+  }
+}
+
+@media (max-width: 899px) {
+  .login {
+    flex-direction: column;
+  }
+
+  .painel-marca {
+    flex: none;
+    gap: 16px;
+    padding: 28px 24px;
+  }
+
+  .painel-marca__mensagem {
+    padding-top: 0;
+  }
+
+  .painel-marca__titulo {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .painel-marca__ilustracao,
+  .beneficios,
+  .painel-marca__rodape {
+    display: none;
+  }
+
+  .acesso {
+    padding: 28px 24px;
+  }
+
+  .acesso__topo {
+    flex-wrap: wrap;
+  }
+
+  .boas-vindas__titulo {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
