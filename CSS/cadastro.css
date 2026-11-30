@@ -1,0 +1,177 @@
+/* Estilos exclusivos da tela de cadastro.
+   Cores, fontes, botões, campos e painel da marca vêm de CSS/style.css. */
+
+.pagina-cadastro #form-login {
+    gap: 22px;
+}
+
+.pagina-cadastro #boas-vindas {
+    gap: 8px;
+}
+
+.pagina-cadastro #titulo-form {
+    max-width: 440px;
+    font-size: var(--titulo-xl);
+    line-height: 1.18;
+}
+
+.pagina-cadastro #descricao-form {
+    max-width: 390px;
+}
+
+.pagina-cadastro #credenciais {
+    gap: 14px;
+}
+
+.linha-senhas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+}
+
+.linha-senhas .caixa-input {
+    padding-inline: 12px;
+}
+
+.icone-senha {
+    flex: 0 0 18px;
+    opacity: 0.65;
+}
+
+.texto-ajuda {
+    color: var(--cor-texto-secundario);
+    font-size: var(--texto-xs);
+    line-height: 1.4;
+}
+
+.requisito-senha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cor-primaria-clara);
+    font-size: var(--texto-xs);
+    line-height: 1.4;
+}
+
+.requisito-senha img {
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+}
+
+.opcoes-cadastro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.linha-opcao {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--cor-texto-secundario);
+    font-size: var(--texto-xs);
+    line-height: 1.45;
+}
+
+.opcoes-cadastro .opcao {
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--cor-texto-secundario);
+    font-size: var(--texto-xs);
+    line-height: 1.45;
+}
+
+.linha-opcao .opcao {
+    flex: 0 0 16px;
+    width: 16px;
+}
+
+.texto-opcao {
+    flex: 1;
+}
+
+.opcoes-cadastro .opcao input,
+.opcoes-cadastro .caixa-selecao {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.opcoes-cadastro .caixa-selecao img {
+    width: 12px;
+    height: 12px;
+}
+
+.link-termos {
+    color: var(--cor-texto);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.link-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    color: var(--cor-texto-secundario);
+    font-size: var(--texto-md);
+}
+
+.pagina-cadastro .informacoes {
+    margin-top: 0;
+}
+
+@media (max-width: 1100px) {
+    .pagina-cadastro #acesso {
+        padding-inline: clamp(24px, 4vw, 56px);
+    }
+
+    .pagina-cadastro #form-login {
+        width: min(440px, 100%);
+    }
+}
+
+@media (max-width: 899px) {
+    .pagina-cadastro #conteiner-principal {
+        flex-direction: column;
+    }
+
+    .pagina-cadastro #proposta {
+        order: 2;
+    }
+
+    .pagina-cadastro #acesso {
+        order: 1;
+        min-height: 100vh;
+        padding: 28px 24px;
+    }
+
+    .pagina-cadastro #texto-acesso {
+        gap: 12px;
+    }
+
+    .pagina-cadastro #form-login {
+        width: min(440px, 100%);
+    }
+}
+
+@media (max-width: 520px) {
+    .pagina-cadastro #texto-acesso p {
+        font-size: 10px;
+    }
+
+    .pagina-cadastro #texto-acesso .botao-texto {
+        padding-inline: 8px;
+        font-size: 11px;
+    }
+
+    .pagina-cadastro #titulo-form {
+        font-size: var(--titulo-lg);
+    }
+
+    .linha-senhas {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}

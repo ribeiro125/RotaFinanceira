@@ -1,262 +1,8 @@
-
-
-:root {
-    /* Marca */
-    --cor-primaria: #123E2E;
-    --cor-primaria-clara: #28684C;
-    --cor-destaque: #00D084;
-    --cor-lima: #D7EF89;
-    --cor-roxo: #5B21B6;
-
-    /* Fundos e superfícies */
-    --cor-fundo: #F5F5EF;
-    --cor-superficie: #FFFFFF;
-    --cor-superficie-suave: #F0F3ED;
-    --cor-superficie-verde: #EAF0E5;
-
-    /* Textos e ícones */
-    --cor-texto: #182F28;
-    --cor-texto-secundario: #69776E;
-    --cor-icone-suave: #87938C;
-    --cor-texto-inverso: #FFFFFF;
-
-    /* Bordas */
-    --cor-borda: #DFE5DC;
-    --cor-borda-escura: rgb(0 0 0 / 12%);
-
-    /* Cores de apoio */
-    --cor-salvia: #A9B79E;
-    --cor-verde-acinzentado: #8DAA96;
-    --cor-areia: #C4BAA3;
-    --cor-oliva: #B7A66A;
-
-    /* Transparências */
-    --cor-branco-15: rgb(255 255 255 / 14.51%);
-    --cor-branco-8: rgb(255 255 255 / 8.24%);
-    --cor-transparente: transparent;
-
-    /* Fontes */
-    --fonte-principal: "Inter", sans-serif;
-    --fonte-valores: "Roboto", sans-serif;
-    --fonte-mono: "IBM Plex Mono", monospace;
-
-    /* Pesos */
-    --peso-regular: 400;
-    --peso-medium: 500;
-    --peso-semibold: 600;
-    --peso-bold: 700;
-
-    /* Tamanhos */
-    --texto-xs: 10px;
-    --texto-sm: 11px;
-    --texto-base: 12px;
-    --texto-md: 13px;
-    --texto-lg: 14px;
-    --texto-xl: 16px;
-
-    --titulo-sm: 18px;
-    --titulo-md: 20px;
-    --titulo-lg: 30px;
-    --titulo-xl: 34px;
-    --titulo-2xl: 36px;
-    --display-sm: 44px;
-    --display-lg: 48px;
-
-    /* Entrelinhas */
-    --entrelinha-padrao: 1.5;
-    --entrelinha-display-sm: 1.12;
-    --entrelinha-display-lg: 1.13;
-
-    /* Letras */
-    --espacamento-letras: 0;
-}
-
-/* Configurações gerais */
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    width: 100%;
-    min-height: 100vh;
-    font-family: var(--fonte-principal);
-    background-color: var(--cor-fundo);
-}
-
-/* Contêiner principal */
-
-#conteiner-principal {
-    display: flex;
-    width: 100%;
-    min-height: 100vh;
-}
-
-/* Área de apresentação */
-
-#proposta {
-    background-color: var(--cor-roxo);
-    flex: 1;
-    padding: 32px;
-    color: var(--cor-texto-inverso);
-}
-
-.logo {
-    width: 129px;
-    height: auto;
-}
-
-#mensagem-da-marca {
-    display: flex;
-    flex-direction: column;
-}
-
-.texto-verde {
-    color: var(--cor-destaque);
-    font-size: var(--texto-sm);
-    font-weight: var(--peso-semibold);
-}
-
-#texto-proposta {
-    color: var(--cor-texto-inverso);
-    font-family: var(--fonte-principal);
-    font-size: 24px;
-    font-weight: var(--peso-medium);
-    line-height: var(--entrelinha-display-lg);
-    max-width: 508px;
-}
-
-#texto-proposta2 {
-    color: var(--cor-superficie-verde);
-    font-size: var(--texto-xl);
-    font-weight: var(--peso-regular);
-    line-height: var(--entrelinha-padrao);
-    max-width: 404px;
-}
-
-/* Imagem principal */
-
-.imagem-proposta {
-    display: block;
-    width: 100%;
-    max-width: 508px;
-    height: 350px;
-    object-fit: cover;
-    border-radius: 24px;
-    margin-top: 32px;
-}
-
-/* Benefícios */
-
-#benefecio {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    width: 100%;
-    max-width: 508px;
-    margin-top: 24px;
-}
-
-.img-elemento {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-}
-
-/* Área de acesso */
-
-#acesso {
-    background-color: var(--cor-fundo);
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    padding: 32px;
-}
-
-/* Cabeçalho do acesso */
-
-#texto-acesso {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-}
-
-/* Formulário */
-
-#form-login {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
-    max-width: 440px;
-    margin: auto;
-}
-
-#boas-vindas {
-    width: 100%;
-}
-
-#titulo-form {
-    font-family: var(--fonte-principal);
-    font-size: var(--titulo-lg);
-    font-weight: var(--peso-semibold);
-    line-height: var(--entrelinha-padrao);
-    color: var(--cor-texto);
-}
-
-#descricao-form {
-    font-family: var(--fonte-principal);
-    font-size: var(--texto-lg);
-    font-weight: var(--peso-regular);
-    line-height: var(--entrelinha-padrao);
-    color: var(--cor-texto-secundario);
-}
-
-/* Credenciais */
-
-#credenciais {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-
-#inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-}
-
-/* Informações inferiores */
-
-.informacoes {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-
-}
-#texto-informacoes{
-    display: flex;
-    
-}
-#texto-informacoes2{
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-
-}
-
-
-#cadastro{
-    display: flex;
-justify-content: center;
-align-items: flex-start;
-gap: 6px;
-align-self: stretch;
-}
-
+/*
+    LEGENDA DOS COMENTÁRIOS
+    CORRIGIDO:  estava errado no código original
+    ADICIONADO: faltava em relação ao design do Figma
+*/
 
 :root {
     /* Marca */
@@ -327,6 +73,11 @@ align-self: stretch;
 
     /* Letras */
     --espacamento-letras: 0;
+
+    /* ADICIONADO: raios usados no Figma. Antes o 10px aparecia repetido "solto" em várias regras */
+    --raio-padrao: 10px;
+    --raio-imagem: 24px;
+    --raio-checkbox: 4px;
 }
 
 /* Configurações gerais */
@@ -335,12 +86,48 @@ align-self: stretch;
     box-sizing: border-box;
 }
 
+/*
+    ADICIONADO: reset básico. Sem isso, <h1>, <h2> e <p> vêm com margens padrão do navegador,
+    o que bagunçava todos os espaçamentos (o Figma usa "gap", não margem).
+*/
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ADICIONADO: <button> e <input> não herdam a fonte sozinhos. Por isso o botão aparecia com a fonte do sistema */
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+/* ADICIONADO: foco visível para quem navega pelo teclado (Tab) */
+:focus-visible {
+    outline: 2px solid var(--cor-roxo);
+    outline-offset: 2px;
+}
+
 body {
     margin: 0;
     width: 100%;
     min-height: 100vh;
     font-family: var(--fonte-principal);
     background-color: var(--cor-fundo);
+    /* ADICIONADO: cor e entrelinha padrão do texto, para não repetir em cada regra */
+    color: var(--cor-texto);
+    line-height: var(--entrelinha-padrao);
 }
 
 /* Contêiner principal */
@@ -355,8 +142,14 @@ body {
 
 #proposta {
     background-color: var(--cor-roxo);
-    flex: 1;
-    padding: 32px;
+    /* CORRIGIDO: era "flex: 1", que dividia a tela 50/50 (720px). No Figma o painel tem 620px de 1440px (~43%) */
+    flex: 0 0 min(1020px, 43.05vw);
+    /* ADICIONADO: coluna com gap de 32px entre os blocos, como no Figma (antes usava margin-top solto em cada item) */
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    /* CORRIGIDO: padding era 32px. No Figma é 44px em cima, 56px nos lados e 36px embaixo */
+    padding: 44px 76px 36px;
     color: var(--cor-texto-inverso);
 }
 
@@ -368,6 +161,9 @@ body {
 #mensagem-da-marca {
     display: flex;
     flex-direction: column;
+    /* ADICIONADO: espaço de 20px entre eyebrow, título e texto, e 32px de respiro no topo (Figma) */
+    gap: 20px;
+    padding-top: 32px;
 }
 
 .texto-verde {
@@ -379,7 +175,8 @@ body {
 #texto-proposta {
     color: var(--cor-texto-inverso);
     font-family: var(--fonte-principal);
-    font-size: 24px;
+    /* CORRIGIDO: era 24px. O título do Figma tem 48px (--display-lg) */
+    font-size: var(--display-lg);
     font-weight: var(--peso-medium);
     line-height: var(--entrelinha-display-lg);
     max-width: 508px;
@@ -390,7 +187,8 @@ body {
     font-size: var(--texto-xl);
     font-weight: var(--peso-regular);
     line-height: var(--entrelinha-padrao);
-    max-width: 404px;
+    /* CORRIGIDO: era 404px. No Figma o texto tem 440px de largura */
+    max-width: 440px;
 }
 
 /* Imagem principal */
@@ -401,25 +199,45 @@ body {
     max-width: 508px;
     height: 350px;
     object-fit: cover;
-    border-radius: 24px;
-    margin-top: 32px;
+    border-radius: var(--raio-imagem);
+    /* CORRIGIDO: o "margin-top: 32px" saiu, porque agora o espaço vem do gap do #proposta */
 }
 
 /* Benefícios */
 
-#benefecio {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+/* CORRIGIDO: o id era "#benefecio" (erro de digitação). Agora "#beneficios", igual no HTML */
+#beneficios {
+    /*
+        CORRIGIDO: era grid com gap de 12px. No Figma são 3 colunas iguais com 18px entre elas
+        (é a medida 18.33 que aparece na imagem do Figma).
+    */
+    display: flex;
+    gap: 18px;
     width: 100%;
     max-width: 508px;
-    margin-top: 24px;
+}
+
+/* ADICIONADO: a classe .elemento não tinha nenhum CSS, então o ícone e o texto ficavam lado a lado e sem tamanho de fonte */
+.elemento {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    font-size: var(--texto-base);
 }
 
 .img-elemento {
     width: 22px;
     height: 22px;
     object-fit: contain;
+}
+
+/* ADICIONADO: o último texto do painel (11px, verde-acinzentado), empurrado para o fim do painel */
+.rodape-proposta {
+    margin-top: auto;
+    font-size: var(--texto-sm);
+    color: var(--cor-verde-acinzentado);
 }
 
 /* Área de acesso */
@@ -429,7 +247,13 @@ body {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 32px;
+    /* ADICIONADO: topo, formulário e rodapé distribuídos na altura, e tudo centralizado na horizontal */
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    min-width: 0;
+    /* CORRIGIDO: padding era 32px. No Figma é 44px em cima, 100px nos lados e 36px embaixo */
+    padding: 44px clamp(24px, 6.95vw, 100px) 36px;
 }
 
 /* Cabeçalho do acesso */
@@ -441,76 +265,446 @@ body {
     width: 100%;
 }
 
+/* ADICIONADO: o texto do cabeçalho não tinha tamanho nem cor (Figma: 12px, cinza-esverdeado) */
+#texto-acesso p {
+    font-size: var(--texto-base);
+    color: var(--cor-texto-secundario);
+}
+
+/* Botões */
+
+/*
+    CORRIGIDO: antes havia #style-button e #style-button-google com quase o mesmo CSS repetido.
+    Agora existe uma classe base .botao e variações. Qualquer botão novo reaproveita a mesma base.
+*/
+.botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: var(--raio-padrao);
+    font-family: var(--fonte-principal);
+    font-size: var(--texto-md);
+    font-style: normal;
+    font-weight: var(--peso-semibold);
+    line-height: var(--entrelinha-padrao);
+    white-space: nowrap;
+    /* ADICIONADO: o cursor de "mãozinha" não existia */
+    cursor: pointer;
+    transition: filter 0.15s ease, background-color 0.15s ease;
+}
+
+.botao img {
+    width: 18px;
+    height: 18px;
+}
+
+/* ADICIONADO: "Criar conta →" do topo (botão só com texto) */
+.botao-texto {
+    background: var(--cor-transparente);
+    color: var(--cor-primaria);
+}
+
+.botao-texto:hover {
+    background-color: rgb(18 62 46 / 6%);
+}
+
+/* CORRIGIDO: faltavam a cor do texto (ficava preto no roxo) e width: 100% (o align-self: stretch não funciona fora de flex/grid) */
+.botao-primario {
+    width: 100%;
+    background: var(--cor-roxo);
+    color: var(--cor-texto-inverso);
+}
+
+.botao-primario:hover {
+    filter: brightness(0.92);
+}
+
+/* CORRIGIDO: faltavam a largura total e a cor/tamanho do texto */
+.botao-google {
+    width: 100%;
+    background: var(--cor-superficie);
+    border-color: var(--cor-borda);
+    color: var(--cor-primaria);
+}
+
+.botao-google:hover {
+    filter: brightness(0.97);
+}
+
 /* Formulário */
 
 #form-login {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    width: 100%;
-    max-width: 440px;
-    margin: auto;
+    /* CORRIGIDO: era gap de 16px. No Figma os blocos do formulário têm 24px entre si */
+    gap: 24px;
+    /* CORRIGIDO: width: 100% + max-width deixava o formulário "colar" nas bordas em telas pequenas. min() resolve os dois casos */
+    width: min(440px, 100%);
+    /* CORRIGIDO: o "margin: auto" saiu. Quem centraliza na altura agora é o justify-content: space-between do #acesso */
 }
 
 #boas-vindas {
-    width: 100%;
-}
-
-#titulo-form {
-    font-family: var(--fonte-principal);
-    font-size: var(--titulo-lg);
-    font-weight: var(--peso-semibold);
-    line-height: var(--entrelinha-padrao);
-    color: var(--cor-texto);
-}
-
-#descricao-form {
-    font-family: var(--fonte-principal);
-    font-size: var(--texto-lg);
-    font-weight: var(--peso-regular);
-    line-height: var(--entrelinha-padrao);
-    color: var(--cor-texto-secundario);
-}
-
-/* Credenciais */
-
-#credenciais {
     display: flex;
     flex-direction: column;
-    width: 100%;
-}
-
-#inputs {
-    display: flex;
-    flex-direction: column;
+    align-items: flex-start;
     gap: 10px;
     width: 100%;
 }
 
+/* ADICIONADO: quadrado verde de 44px com o ícone de porta (existe no Figma, não existia no código) */
+#simbolo-acesso {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--raio-padrao);
+    background-color: var(--cor-superficie-verde);
+}
+
+#simbolo-acesso img {
+    width: 22px;
+    height: 22px;
+}
+
+#titulo-form {
+    /* CORRIGIDO: cores escritas em hexadecimal "solto" agora usam as variáveis que você já criou */
+    color: var(--cor-texto);
+    font-family: var(--fonte-principal);
+    font-size: var(--titulo-2xl);
+    font-style: normal;
+    font-weight: var(--peso-semibold);
+    line-height: var(--entrelinha-padrao);
+}
+
+#descricao-form {
+    color: var(--cor-texto-secundario);
+    font-family: var(--fonte-principal);
+    /* CORRIGIDO: era --texto-md (13px). No Figma a descrição tem 14px (--texto-lg) */
+    font-size: var(--texto-lg);
+    font-style: normal;
+    font-weight: var(--peso-regular);
+    line-height: var(--entrelinha-padrao);
+}
+
+/* Credenciais */
+
+/*
+    CORRIGIDO: no HTML o id estava "credencias" (sem o "i"), então este bloco nunca era aplicado.
+    Agora o id é "credenciais" nos dois lugares e ele é o próprio <form>.
+*/
+#credenciais {
+    display: flex;
+    flex-direction: column;
+    /* CORRIGIDO: era align-items: flex-start, que encolhia os campos ao tamanho do conteúdo. Com stretch eles ocupam os 440px */
+    align-items: stretch;
+    gap: 20px;
+}
+
+/*
+    ADICIONADO: o formulário usa 20px entre os campos, mas o Figma tem 24px entre o último campo e o botão.
+    Por isso o botão ganha mais 4px em cima.
+*/
+#credenciais .botao-primario {
+    margin-top: 4px;
+}
+
+/*
+    CORRIGIDO: o antigo #inputs tinha "height: 50px" e guardava os DOIS inputs empilhados.
+    Os campos ficavam espremidos e sobrepostos. Agora cada campo tem o seu bloco (.campo).
+*/
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ADICIONADO: estilo dos rótulos "E-mail" e "Senha" (12px, semibold) */
+.rotulo-campo {
+    font-size: var(--texto-base);
+    font-weight: var(--peso-semibold);
+    color: var(--cor-texto);
+}
+
+/*
+    CORRIGIDO: antes a borda ficava no próprio <input> (.style-input), então não cabia o ícone ao lado.
+    Agora a borda, o fundo e o raio ficam na caixa (.caixa-input) e o <input> fica "invisível" dentro dela.
+*/
+.caixa-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 50px;
+    padding: 0 16px;
+    border-radius: var(--raio-padrao);
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-superficie);
+}
+
+/* ADICIONADO: destaque quando o campo está em foco */
+.caixa-input:focus-within {
+    outline: 2px solid var(--cor-roxo);
+    outline-offset: 2px;
+}
+
+.style-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: var(--fonte-principal);
+    font-size: var(--texto-lg);
+    color: var(--cor-texto);
+}
+
+.style-input::placeholder {
+    color: var(--cor-texto-secundario);
+    opacity: 1;
+}
+
+.icone-input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+}
+
+/* ADICIONADO: botão do olho (mostrar/ocultar senha) */
+.botao-icone {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-right: -6px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.botao-icone img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.6;
+}
+
+.botao-icone[aria-pressed="true"] img,
+.botao-icone:hover img {
+    opacity: 1;
+}
+
+/* ADICIONADO: linha "Lembrar de mim" + "Esqueci minha senha" (lado a lado, como no Figma) */
+#preferencias {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/*
+    ADICIONADO: checkbox personalizado. O <input> real fica invisível por cima (continua funcionando
+    com mouse e teclado) e o quadradinho verde com o "check" é o .caixa-selecao.
+*/
+.opcao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--texto-base);
+    cursor: pointer;
+}
+
+.opcao input {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.caixa-selecao {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-checkbox);
+    background: var(--cor-superficie);
+}
+
+.caixa-selecao img {
+    display: none;
+    width: 13px;
+    height: 13px;
+}
+
+.opcao input:checked + .caixa-selecao {
+    background: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+}
+
+.opcao input:checked + .caixa-selecao img {
+    display: block;
+}
+
+.opcao input:focus-visible + .caixa-selecao {
+    outline: 2px solid var(--cor-roxo);
+    outline-offset: 2px;
+}
+
+.link-informacoes {
+    font-size: var(--texto-base);
+    font-weight: var(--peso-semibold);
+    color: var(--cor-primaria-clara);
+    white-space: nowrap;
+}
+
+.link-informacoes:hover {
+    text-decoration: underline;
+}
+
+/* ADICIONADO: o "ou" com as duas linhas. As <hr> não tinham CSS e ficavam uma embaixo da outra */
+#ou {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#ou hr {
+    flex: 1;
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: var(--cor-borda);
+}
+
+#ou p {
+    font-size: var(--texto-sm);
+    color: var(--cor-texto-secundario);
+}
+
+.text-color-green {
+    color: var(--cor-destaque);
+    font-size: var(--texto-md);
+    font-weight: var(--peso-semibold);
+}
+
+.text-color-green:hover {
+    text-decoration: underline;
+}
+
+/* CORRIGIDO: faltava o tamanho (13px) e a cor cinza do "Ainda não tem uma conta?"; o align-self: stretch não tinha efeito aqui */
+#cadastro {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: var(--texto-md);
+    color: var(--cor-texto-secundario);
+}
+
 /* Informações inferiores */
 
+/* CORRIGIDO: faltavam o alinhamento centralizado, o gap de 12px e o tamanho/cor do texto (11px, cinza-esverdeado) */
 .informacoes {
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    font-size: var(--texto-sm);
+    color: var(--cor-texto-secundario);
+}
 
-}
-#texto-informacoes{
+/* CORRIGIDO: sem align-items e gap, o cadeado e o texto não ficariam alinhados */
+#texto-informacoes {
     display: flex;
-    
+    align-items: center;
+    gap: 6px;
 }
-#texto-informacoes2{
+
+#texto-informacoes img {
+    width: 13px;
+    height: 13px;
+}
+
+#texto-informacoes2 {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: flex-start;
-    gap: 20px;
-
+    gap: 8px 20px;
 }
 
+#texto-informacoes2 a:hover {
+    text-decoration: underline;
+}
 
-#cadastro{
-    display: flex;
-justify-content: center;
-align-items: flex-start;
-gap: 6px;
-align-self: stretch;
+/*
+    ADICIONADO: responsivo. O código original não tinha nenhum @media, então em telas menores
+    os dois painéis se esmagavam. O Figma só define a versão de 1440px; abaixo disso o painel se adapta.
+*/
+@media (max-width: 1100px) {
+    #proposta {
+        padding-inline: 40px;
+    }
+
+    #texto-proposta {
+        font-size: clamp(36px, 4.4vw, var(--display-lg));
+    }
+}
+
+@media (max-width: 899px) {
+    #conteiner-principal {
+        flex-direction: column;
+    }
+
+    #proposta {
+        flex: none;
+        gap: 16px;
+        padding: 28px 24px;
+    }
+
+    #mensagem-da-marca {
+        padding-top: 0;
+    }
+
+    #texto-proposta {
+        font-size: clamp(30px, 8vw, 40px);
+    }
+
+    .imagem-proposta,
+    #beneficios,
+    .rodape-proposta {
+        display: none;
+    }
+
+    #acesso {
+        padding: 28px 24px;
+    }
+
+    #titulo-form {
+        font-size: var(--titulo-lg);
+    }
+}
+
+/* ADICIONADO: respeita quem desativa animações no sistema */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }

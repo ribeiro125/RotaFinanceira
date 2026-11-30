@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta | RotaFinanceira</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+    <!-- CSS compartilhado com a tela de login -->
+    <link rel="stylesheet" href="../CSS/style.css">
+    <!-- Ajustes exclusivos da tela de cadastro -->
+    <link rel="stylesheet" href="../CSS/cadastro.css">
+</head>
+
+<body class="pagina-cadastro">
+    <main id="conteiner-principal">
+
+        <!-- Painel claro: formulário de cadastro -->
+        <section id="acesso" aria-labelledby="titulo-form">
+            <header id="texto-acesso">
+                <p>UMA NOVA DIREÇÃO COMEÇA AQUI</p>
+                <a class="botao botao-texto" href="index.html">← Voltar ao login</a>
+            </header>
+
+            <div id="form-login" class="conteudo-cadastro">
+                <div id="boas-vindas">
+                    <h1 id="titulo-form">Seu próximo passo começa com uma conta.</h1>
+                    <p id="descricao-form">Organize o presente e faça espaço para seus planos. Para começar.</p>
+                </div>
+
+                <form id="credenciais" action="#" method="post">
+                    <div class="campo">
+                        <label class="rotulo-campo" for="nome">Nome completo</label>
+                        <div class="caixa-input">
+                            <input
+                                class="style-input"
+                                type="text"
+                                name="nome"
+                                id="nome"
+                                placeholder="Lucas Costa"
+                                autocomplete="name"
+                                minlength="3"
+                                maxlength="80"
+                                required
+                            >
+                            <!-- Ícone de usuário desenhado em SVG porque não há esse ícone na pasta assets -->
+                            <svg class="icone-input" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="8" r="3.5"></circle>
+                                <path d="M5 20c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label class="rotulo-campo" for="email">E-mail</label>
+                        <div class="caixa-input">
+                            <input
+                                class="style-input"
+                                type="email"
+                                name="email"
+                                id="email"
+                                placeholder="lucas@exemplo.com"
+                                autocomplete="email"
+                                maxlength="120"
+                                required
+                            >
+                            <img class="icone-input" src="../assets/mail.svg" alt="" width="18" height="18">
+                        </div>
+                        <p class="texto-ajuda">Você usará este e-mail para acessar a RotaFinanceira.</p>
+                    </div>
+
+                    <div class="linha-senhas">
+                        <div class="campo">
+                            <label class="rotulo-campo" for="senha">Senha</label>
+                            <div class="caixa-input">
+                                <input
+                                    class="style-input"
+                                    type="password"
+                                    name="senha"
+                                    id="senha"
+                                    placeholder="••••••••••••"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}"
+                                    title="Use pelo menos 8 caracteres, incluindo letras e números."
+                                    required
+                                >
+                                <img class="icone-input icone-senha" src="../assets/eye-off.svg" alt="" width="18" height="18">
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label class="rotulo-campo" for="confirmar-senha">Confirmar senha</label>
+                            <div class="caixa-input">
+                                <input
+                                    class="style-input"
+                                    type="password"
+                                    name="confirmar-senha"
+                                    id="confirmar-senha"
+                                    placeholder="••••••••••••"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                >
+                                <img class="icone-input icone-senha" src="../assets/eye-off.svg" alt="" width="18" height="18">
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="requisito-senha">
+                        <img src="../assets/check.svg" alt="" width="13" height="13">
+                        8 ou mais caracteres - letras e números
+                    </p>
+
+                    <div class="opcoes-cadastro">
+                        <div class="linha-opcao">
+                            <label class="opcao" for="aceitar-termos" aria-label="Aceitar termos de uso e política de privacidade">
+                                <input type="checkbox" name="aceitar-termos" id="aceitar-termos" required>
+                                <span class="caixa-selecao">
+                                    <img src="../assets/check.svg" alt="" width="13" height="13">
+                                </span>
+                            </label>
+                            <span class="texto-opcao">Li e aceito os <a href="#" class="link-termos">Termos de uso</a> e a <a href="#" class="link-termos">Política de privacidade</a>.</span>
+                        </div>
+
+                        <label class="opcao" for="receber-dicas">
+                            <input type="checkbox" name="receber-dicas" id="receber-dicas">
+                            <span class="caixa-selecao">
+                                <img src="../assets/check.svg" alt="" width="13" height="13">
+                            </span>
+                            <span>Quero receber dicas para cuidar melhor do meu dinheiro. (Opcional)</span>
+                        </label>
+                    </div>
+
+                    <button class="botao botao-primario" type="submit">
+                        <img src="../assets/arrow-right.svg" alt="" width="18" height="18">
+                        <span>Criar minha conta</span>
+                    </button>
+                </form>
+
+                <div class="link-login">
+                    <p>Já tem uma conta?</p>
+                    <a class="text-color-green" href="index.html">Entrar</a>
+                </div>
+            </div>
+
+            <footer class="informacoes">
+                <div id="texto-informacoes">
+                    <img src="../assets/lock-keyhole.svg" alt="" width="13" height="13">
+                    <p>Seus dados são usados para organizar seu planejamento.</p>
+                </div>
+            </footer>
+        </section>
+
+        <!-- Painel roxo: apresentação da marca. Fica à direita nesta página -->
+        <aside id="proposta">
+            <img class="logo" src="../assets/logo-principal.png" alt="Rota Financeira" width="129" height="86">
+
+            <div id="mensagem-da-marca">
+                <p class="texto-verde">SEU DINHEIRO, COM DIREÇÃO</p>
+                <h2 id="texto-proposta">
+                    Mais clareza hoje.<br>
+                    Mais possibilidades<br>
+                    amanhã.
+                </h2>
+                <p id="texto-proposta2">Enxergue seus gastos, cuide dos seus planos e avance no seu ritmo.</p>
+            </div>
+
+            <img class="imagem-proposta" src="../assets/caminho-para-o-futuro.png" alt="Caminho em meio a colinas verdes">
+
+            <div id="beneficios">
+                <div class="elemento">
+                    <img class="img-elemento" src="../assets/receipt.svg" alt="" width="22" height="22">
+                    <p>Gastos à vista</p>
+                </div>
+                <div class="elemento">
+                    <img class="img-elemento" src="../assets/goal.svg" alt="" width="22" height="22">
+                    <p>Metas possíveis</p>
+                </div>
+                <div class="elemento">
+                    <img class="img-elemento" src="../assets/chart-no-axes-combined.svg" alt="" width="22" height="22">
+                    <p>Decisões claras</p>
+                </div>
+            </div>
+
+            <p class="rodape-proposta">Um passo de cada vez. Sempre no seu caminho.</p>
+        </aside>
+
+    </main>
+</body>
+</html>

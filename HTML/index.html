@@ -1,46 +1,68 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 
+<!--
+    LEGENDA DOS COMENTÁRIOS
+    CORRIGIDO:  estava errado no código original
+    ADICIONADO: faltava em relação ao design do Figma
+-->
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+
+    <!-- ADICIONADO: a fonte Inter estava no CSS, mas nunca era carregada. Sem este link o navegador usava a fonte padrão -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
 
 <body>
-    <div id="conteiner-principal">
-        <div id="proposta">
-            <img class="logo" src="../assets/logo-principal.png" alt="">
+    <!-- CORRIGIDO: <div> trocada por <main>, que indica o conteúdo principal da página (acessibilidade) -->
+    <main id="conteiner-principal">
+
+        <!-- CORRIGIDO: <div> trocada por <aside> (painel lateral da marca) -->
+        <aside id="proposta">
+            <!-- CORRIGIDO: alt estava vazio. O logo é conteúdo, então precisa de texto alternativo. Também foram adicionados width/height para evitar "pulo" no carregamento -->
+            <img class="logo" src="../assets/logo-principal.png" alt="Rota Financeira" width="129" height="86">
+
             <div id="mensagem-da-marca">
                 <p class="texto-verde">
                     SEU DINHEIRO, COM DIREÇÃO
                 </p>
-                <div id="texto-proposta">
-                    <h2>
-                        Mais clareza hoje.
-                        Mais possibilidades
-                        amanhã.
-                    </h2>
-                </div>
-                <div id="texto-proposta2">
-                    <p>
-                        Enxergue seus gastos, cuide dos seus planos e avance no seu ritmo.
-                    </p>
-                </div>
+
+                <!--
+                    CORRIGIDO: o <h2> estava dentro de uma <div id="texto-proposta">. O tamanho de fonte definido na div
+                    era ignorado porque o <h2> tem tamanho próprio. Agora o id está direto no <h2>.
+                    CORRIGIDO: faltavam as quebras de linha do Figma (3 linhas), então o texto corria em uma linha só.
+                -->
+                <h2 id="texto-proposta">
+                    Mais clareza hoje.<br>
+                    Mais possibilidades<br>
+                    amanhã.
+                </h2>
+
+                <!-- CORRIGIDO: mesmo problema da div de cima. O id foi para o próprio <p> -->
+                <p id="texto-proposta2">
+                    Enxergue seus gastos, cuide dos seus planos e avance no seu ritmo.
+                </p>
             </div>
 
             <img class="imagem-proposta" src="../assets/caminho-para-o-futuro.png" alt="Caminho em meio a colinas verdes">
 
-            <div id="benefecio">
+            <!-- CORRIGIDO: id "benefecio" estava com erro de digitação. Agora é "beneficios" (HTML e CSS) -->
+            <div id="beneficios">
                 <div class="elemento">
                     <img class="img-elemento" src="../assets/receipt.svg" alt="">
-                    <p> Gastos à vista</p>
+                    <p>Gastos à vista</p>
                 </div>
 
                 <div class="elemento">
                     <img class="img-elemento" src="../assets/goal.svg" alt="">
-                    <p> Metas possíveis</p>
+                    <p>Metas possíveis</p>
                 </div>
 
                 <div class="elemento">
@@ -49,55 +71,130 @@
                 </div>
             </div>
 
-            <p>Um passo de cada vez. Sempre no seu caminho.</p>
-        </div>
+            <!-- CORRIGIDO: este <p> não tinha classe, então ficava branco e grande. No Figma é 11px e verde-acinzentado -->
+            <p class="rodape-proposta">Um passo de cada vez. Sempre no seu caminho.</p>
+        </aside>
 
-        <div id="acesso">
-            <div id="texto-acesso">
+        <section id="acesso">
+            <header id="texto-acesso">
                 <p>COMECE PELO SEU PRÓXIMO PASSO</p>
-                <p>Criar conta →</p>
-            </div>
+                <!-- CORRIGIDO: "Criar conta →" era um <p> e não levava a lugar nenhum. Agora é um link para a tela de cadastro -->
+                <a class="botao botao-texto" href="cadastro.html">Criar conta →</a>
+            </header>
 
             <div id="form-login">
                 <div id="boas-vindas">
-                    <h2 id="titulo-form">Bom ter você de volta.</h2>
+                    <!-- ADICIONADO: ícone de porta dentro do quadrado verde, que existe no Figma e estava faltando -->
+                    <span id="simbolo-acesso">
+                        <img src="../assets/door-open.svg" alt="" width="22" height="22">
+                    </span>
+                    <!-- CORRIGIDO: o título principal da página deve ser <h1>, não <h2> (a página não tinha nenhum h1) -->
+                    <h1 id="titulo-form">Bom ter você de volta.</h1>
                     <p id="descricao-form">Entre para acompanhar seus gastos e dar mais um passo em direção às suas metas.</p>
                 </div>
-                <div id="credencias">
-                <form action="">
-                    <div id="inputs">
-                    <input type="email" name="" id="" placeholder="Digite Seu E-mail">
 
-                    <input type="password" name="" id="" placeholder="Digite Sua Senha">
+                <!--
+                    CORRIGIDO: o HTML estava mal aninhado. A <div id="credencias"> abria ANTES do <form> e fechava DENTRO dele.
+                    Além disso o id estava escrito "credencias" e o CSS usava "#credenciais", então a regra nunca funcionava.
+                    Agora o próprio <form> é o #credenciais e contém todos os campos e o botão de enviar.
+                -->
+                <form id="credenciais" action="">
+
+                    <!-- ADICIONADO: o rótulo "E-mail" não existia. Com <label for> o clique no texto foca o campo -->
+                    <div class="campo">
+                        <label class="rotulo-campo" for="email">E-mail</label>
+                        <div class="caixa-input">
+                            <!--
+                                CORRIGIDO: id="" e name="" estavam vazios (o label e o envio do formulário não funcionam assim).
+                                ADICIONADO: required e autocomplete. Placeholder igual ao do Figma.
+                            -->
+                            <input class="style-input" type="email" name="email" id="email"
+                                   placeholder="lucas@exemplo.com" autocomplete="email" required>
+                            <!-- ADICIONADO: ícone de e-mail do Figma -->
+                            <img class="icone-input" src="../assets/mail.svg" alt="" width="18" height="18">
                         </div>
-                    <input type="checkbox" name="" id="lembrar"> <label for="lembrar"> lembrar de mim</label>
-                    <label for="">Esqueci minha senha</label>
                     </div>
-                    <button type="submit">Entrar na minha conta</button>
+
+                    <div class="campo">
+                        <label class="rotulo-campo" for="senha">Senha</label>
+                        <div class="caixa-input">
+                            <input class="style-input" type="password" name="senha" id="senha"
+                                   placeholder="••••••••••••" autocomplete="current-password" required>
+                            <!-- ADICIONADO: botão do olho para mostrar/ocultar a senha (funciona com ../JS/script.js) -->
+                            <button class="botao-icone" id="alternar-senha" type="button"
+                                    aria-label="Mostrar senha" aria-pressed="false">
+                                <img src="../assets/eye-off.svg" alt="" width="18" height="18">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="preferencias">
+                        <!--
+                            CORRIGIDO: o checkbox era o padrão do navegador. No Figma ele é verde-escuro com um "check".
+                            O input real continua existindo (acessível por teclado), só fica invisível, e o visual é o span .caixa-selecao.
+                            CORRIGIDO: texto "lembrar de mim" em minúsculo. No Figma é "Lembrar de mim".
+                        -->
+                        <label class="opcao" for="lembrar">
+                            <input type="checkbox" name="lembrar" id="lembrar" checked>
+                            <span class="caixa-selecao">
+                                <img src="../assets/check.svg" alt="" width="13" height="13">
+                            </span>
+                            <span>Lembrar de mim</span>
+                        </label>
+
+                        <!-- CORRIGIDO: "Esqueci minha senha" era um <label for=""> (rótulo de nada). O correto é um link -->
+                        <a class="link-informacoes" href="#">Esqueci minha senha</a>
+                    </div>
+
+                    <!--
+                        CORRIGIDO: o botão não tinha cor de texto (ficava preto sobre o roxo), nem cursor de clique, nem largura total.
+                        ADICIONADO: ícone de seta do Figma. Os estilos agora vêm da classe .botao (antes era um id só para este botão).
+                    -->
+                    <button class="botao botao-primario" type="submit">
+                        <img src="../assets/arrow-right.svg" alt="" width="18" height="18">
+                        <span>Entrar na minha conta</span>
+                    </button>
                 </form>
+
                 <div id="ou">
                     <hr>
                     <p>ou</p>
                     <hr>
-                    </div>
-                <button type="button">Continuar com Google</button>
+                </div>
+
+                <!-- ADICIONADO: símbolo do Google. Estilo agora pela classe .botao-google -->
+                <button class="botao botao-google" type="button">
+                    <img src="../assets/simbolo-google.svg" alt="" width="18" height="18">
+                    <span>Continuar com Google</span>
+                </button>
+
                 <div id="cadastro">
                     <p>Ainda não tem uma conta?</p>
-                    <p>Cadastre-se </p>
+                    <!-- CORRIGIDO: "Cadastre-se" era um <p>. Agora é um link. Também removi o espaço sobrando no fim do texto -->
+                    <a class="text-color-green" href="cadastro.html">Cadastre-se</a>
                 </div>
             </div>
-            <div class="informacoes">
+
+            <!-- CORRIGIDO: <div> trocada por <footer> -->
+            <footer class="informacoes">
                 <div id="texto-informacoes">
-                <p>Seu planejamento começa em um espaço só seu.</p>
+                    <!-- ADICIONADO: ícone de cadeado do Figma -->
+                    <img src="../assets/lock-keyhole.svg" alt="" width="13" height="13">
+                    <p>Seu planejamento começa em um espaço só seu.</p>
                 </div>
-                <div id="texto-informacoes2">
-                <p>Privacidade</p>
-                <p>Termos de uso</p>
-                <p>Precisa de ajuda?</p>
-                </div>
-            </div>
-        </div>
-    </div>
+
+                <!-- CORRIGIDO: "Privacidade", "Termos de uso" e "Precisa de ajuda?" eram <p>. Links legais devem ser <a> -->
+                <nav id="texto-informacoes2" aria-label="Informações legais">
+                    <a href="#">Privacidade</a>
+                    <a href="#">Termos de uso</a>
+                    <a href="#">Precisa de ajuda?</a>
+                </nav>
+            </footer>
+        </section>
+
+    </main>
+
+    <script src="../JS/script.js"></script>
 </body>
 
 </html>
