@@ -1,705 +1,799 @@
-
-:root {
-    /* Marca */
-    --cor-primaria: #123E2E;
-    --cor-primaria-clara: #28684C;
-    --cor-destaque: #00D084;
-    --cor-lima: #D7EF89;
-    --cor-roxo: #5B21B6;
-
-    /* Fundos e superfícies */
-    --cor-fundo: #F5F5EF;
-    --cor-superficie: #FFFFFF;
-    --cor-superficie-suave: #F0F3ED;
-    --cor-superficie-verde: #EAF0E5;
-
-    /* Textos e ícones */
-    --cor-texto: #182F28;
-    --cor-texto-secundario: #69776E;
-    --cor-icone-suave: #87938C;
-    --cor-texto-inverso: #FFFFFF;
-
-    /* Bordas */
-    --cor-borda: #DFE5DC;
-    --cor-borda-escura: rgb(0 0 0 / 12%);
-
-    /* Cores de apoio */
-    --cor-salvia: #A9B79E;
-    --cor-verde-acinzentado: #8DAA96;
-    --cor-areia: #C4BAA3;
-    --cor-oliva: #B7A66A;
-
-    /* Transparências */
-    --cor-branco-15: rgb(255 255 255 / 14.51%);
-    --cor-branco-8: rgb(255 255 255 / 8.24%);
-    --cor-transparente: transparent;
-
-    /* Fontes */
-    --fonte-principal: "Inter", sans-serif;
-    --fonte-valores: "Roboto", sans-serif;
-    --fonte-mono: "IBM Plex Mono", monospace;
-
-    /* Pesos */
-    --peso-regular: 400;
-    --peso-medium: 500;
-    --peso-semibold: 600;
-    --peso-bold: 700;
-
-    /* Tamanhos */
-    --texto-xs: 10px;
-    --texto-sm: 11px;
-    --texto-base: 12px;
-    --texto-md: 13px;
-    --texto-lg: 14px;
-    --texto-xl: 16px;
-
-    --titulo-sm: 18px;
-    --titulo-md: 20px;
-    --titulo-lg: 30px;
-    --titulo-xl: 34px;
-    --titulo-2xl: 36px;
-    --display-sm: 44px;
-    --display-lg: 48px;
-
-    /* Entrelinhas */
-    --entrelinha-padrao: 1.5;
-    --entrelinha-display-sm: 1.12;
-    --entrelinha-display-lg: 1.13;
-
-    /* Letras */
-    --espacamento-letras: 0;
-
-    /* ADICIONADO: raios usados no Figma. Antes o 10px aparecia repetido "solto" em várias regras */
-    --raio-padrao: 10px;
-    --raio-imagem: 24px;
-    --raio-checkbox: 4px;
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap');
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-teal-800: oklch(43.7% 0.078 188.216);
+    --color-teal-950: oklch(27.7% 0.046 192.524);
+    --color-violet-800: oklch(43.2% 0.232 292.759);
+    --color-neutral-50: oklch(98.5% 0 none);
+    --color-neutral-200: oklch(92.2% 0 none);
+    --color-neutral-500: oklch(55.6% 0 none);
+    --color-neutral-800: oklch(26.9% 0 none);
+    --color-stone-100: oklch(97% 0.001 106.424);
+    --color-stone-200: oklch(92.3% 0.003 48.717);
+    --color-stone-400: oklch(70.9% 0.01 56.259);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --radius-lg: 0.5rem;
+    --radius-2xl: 1rem;
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
 }
-
-/* Configurações gerais */
-
-* {
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
     box-sizing: border-box;
-}
-
-/*
-    ADICIONADO: reset básico. Sem isso, <h1>, <h2> e <p> vêm com margens padrão do navegador,
-    o que bagunçava todos os espaçamentos (o Figma usa "gap", não margem).
-*/
-h1,
-h2,
-p {
     margin: 0;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-img {
-    display: block;
-    max-width: 100%;
-}
-
-/* ADICIONADO: <button> e <input> não herdam a fonte sozinhos. Por isso o botão aparecia com a fonte do sistema */
-button,
-input {
-    font: inherit;
-    color: inherit;
-}
-
-/* ADICIONADO: foco visível para quem navega pelo teclado (Tab) */
-:focus-visible {
-    outline: 2px solid var(--cor-roxo);
-    outline-offset: 2px;
-}
-
-body {
-    margin: 0;
-    width: 100%;
-    min-height: 100vh;
-    font-family: var(--fonte-principal);
-    background-color: var(--cor-fundo);
-    /* ADICIONADO: cor e entrelinha padrão do texto, para não repetir em cada regra */
-    color: var(--cor-texto);
-    line-height: var(--entrelinha-padrao);
-}
-
-/* Contêiner principal */
-
-#conteiner-principal {
-    display: flex;
-    width: 100%;
-    min-height: 100vh;
-}
-
-/* Área de apresentação */
-
-#proposta {
-    background-color: var(--cor-roxo);
-    /* CORRIGIDO: era "flex: 1", que dividia a tela 50/50 (720px). No Figma o painel tem 620px de 1440px (~43%) */
-    flex: 0 0 min(1020px, 43.05vw);
-    /* ADICIONADO: coluna com gap de 32px entre os blocos, como no Figma (antes usava margin-top solto em cada item) */
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    /* CORRIGIDO: padding era 32px. No Figma é 44px em cima, 56px nos lados e 36px embaixo */
-    padding: 44px 76px 36px;
-    color: var(--cor-texto-inverso);
-}
-
-.logo {
-    width: 129px;
-    height: auto;
-}
-
-#mensagem-da-marca {
-    display: flex;
-    flex-direction: column;
-    /* ADICIONADO: espaço de 20px entre eyebrow, título e texto, e 32px de respiro no topo (Figma) */
-    gap: 20px;
-    padding-top: 32px;
-}
-
-.texto-verde {
-    color: var(--cor-destaque);
-    font-size: var(--texto-sm);
-    font-weight: var(--peso-semibold);
-}
-
-#texto-proposta {
-    color: var(--cor-texto-inverso);
-    font-family: var(--fonte-principal);
-    /* CORRIGIDO: era 24px. O título do Figma tem 48px (--display-lg) */
-    font-size: var(--display-lg);
-    font-weight: var(--peso-medium);
-    line-height: var(--entrelinha-display-lg);
-    max-width: 508px;
-}
-
-#texto-proposta2 {
-    color: var(--cor-superficie-verde);
-    font-size: var(--texto-xl);
-    font-weight: var(--peso-regular);
-    line-height: var(--entrelinha-padrao);
-    /* CORRIGIDO: era 404px. No Figma o texto tem 440px de largura */
-    max-width: 440px;
-}
-
-/* Imagem principal */
-
-.imagem-proposta {
-    display: block;
-    width: 100%;
-    max-width: 508px;
-    height: 350px;
-    object-fit: cover;
-    border-radius: var(--raio-imagem);
-    /* CORRIGIDO: o "margin-top: 32px" saiu, porque agora o espaço vem do gap do #proposta */
-}
-
-/* Benefícios */
-
-/* CORRIGIDO: o id era "#benefecio" (erro de digitação). Agora "#beneficios", igual no HTML */
-#beneficios {
-    /*
-        CORRIGIDO: era grid com gap de 12px. No Figma são 3 colunas iguais com 18px entre elas
-        (é a medida 18.33 que aparece na imagem do Figma).
-    */
-    display: flex;
-    gap: 18px;
-    width: 100%;
-    max-width: 508px;
-}
-
-/* ADICIONADO: a classe .elemento não tinha nenhum CSS, então o ícone e o texto ficavam lado a lado e sem tamanho de fonte */
-.elemento {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 0;
-    font-size: var(--texto-base);
-}
-
-.img-elemento {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-}
-
-/* ADICIONADO: o último texto do painel (11px, verde-acinzentado), empurrado para o fim do painel */
-.rodape-proposta {
-    margin-top: auto;
-    font-size: var(--texto-sm);
-    color: var(--cor-verde-acinzentado);
-}
-
-/* Área de acesso */
-
-#acesso {
-    background-color: var(--cor-fundo);
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    /* ADICIONADO: topo, formulário e rodapé distribuídos na altura, e tudo centralizado na horizontal */
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    min-width: 0;
-    /* CORRIGIDO: padding era 32px. No Figma é 44px em cima, 100px nos lados e 36px embaixo */
-    padding: 44px clamp(24px, 6.95vw, 100px) 36px;
-}
-
-/* Cabeçalho do acesso */
-
-#texto-acesso {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-}
-
-/* ADICIONADO: o texto do cabeçalho não tinha tamanho nem cor (Figma: 12px, cinza-esverdeado) */
-#texto-acesso p {
-    font-size: var(--texto-base);
-    color: var(--cor-texto-secundario);
-}
-
-/* Botões */
-
-/*
-    CORRIGIDO: antes havia #style-button e #style-button-google com quase o mesmo CSS repetido.
-    Agora existe uma classe base .botao e variações. Qualquer botão novo reaproveita a mesma base.
-*/
-.botao {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 46px;
-    padding: 0 18px;
-    border: 1px solid transparent;
-    border-radius: var(--raio-padrao);
-    font-family: var(--fonte-principal);
-    font-size: var(--texto-md);
-    font-style: normal;
-    font-weight: var(--peso-semibold);
-    line-height: var(--entrelinha-padrao);
-    white-space: nowrap;
-    /* ADICIONADO: o cursor de "mãozinha" não existia */
-    cursor: pointer;
-    transition: filter 0.15s ease, background-color 0.15s ease;
-}
-
-.botao img {
-    width: 18px;
-    height: 18px;
-}
-
-/* ADICIONADO: "Criar conta →" do topo (botão só com texto) */
-.botao-texto {
-    background: var(--cor-transparente);
-    color: var(--cor-primaria);
-}
-
-.botao-texto:hover {
-    background-color: rgb(18 62 46 / 6%);
-}
-
-/* CORRIGIDO: faltavam a cor do texto (ficava preto no roxo) e width: 100% (o align-self: stretch não funciona fora de flex/grid) */
-.botao-primario {
-    width: 100%;
-    background: var(--cor-roxo);
-    color: var(--cor-texto-inverso);
-}
-
-.botao-primario:hover {
-    filter: brightness(0.92);
-}
-
-/* CORRIGIDO: faltavam a largura total e a cor/tamanho do texto */
-.botao-google {
-    width: 100%;
-    background: var(--cor-superficie);
-    border-color: var(--cor-borda);
-    color: var(--cor-primaria);
-}
-
-.botao-google:hover {
-    filter: brightness(0.97);
-}
-
-/* Formulário */
-
-#form-login {
-    display: flex;
-    flex-direction: column;
-    /* CORRIGIDO: era gap de 16px. No Figma os blocos do formulário têm 24px entre si */
-    gap: 24px;
-    /* CORRIGIDO: width: 100% + max-width deixava o formulário "colar" nas bordas em telas pequenas. min() resolve os dois casos */
-    width: min(440px, 100%);
-    /* CORRIGIDO: o "margin: auto" saiu. Quem centraliza na altura agora é o justify-content: space-between do #acesso */
-}
-
-#boas-vindas {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    width: 100%;
-}
-
-/* ADICIONADO: quadrado verde de 44px com o ícone de porta (existe no Figma, não existia no código) */
-#simbolo-acesso {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--raio-padrao);
-    background-color: var(--cor-superficie-verde);
-}
-
-#simbolo-acesso img {
-    width: 22px;
-    height: 22px;
-}
-
-#titulo-form {
-    /* CORRIGIDO: cores escritas em hexadecimal "solto" agora usam as variáveis que você já criou */
-    color: var(--cor-texto);
-    font-family: var(--fonte-principal);
-    font-size: var(--titulo-2xl);
-    font-style: normal;
-    font-weight: var(--peso-semibold);
-    line-height: var(--entrelinha-padrao);
-}
-
-#descricao-form {
-    color: var(--cor-texto-secundario);
-    font-family: var(--fonte-principal);
-    /* CORRIGIDO: era --texto-md (13px). No Figma a descrição tem 14px (--texto-lg) */
-    font-size: var(--texto-lg);
-    font-style: normal;
-    font-weight: var(--peso-regular);
-    line-height: var(--entrelinha-padrao);
-}
-
-/* Credenciais */
-
-/*
-    CORRIGIDO: no HTML o id estava "credencias" (sem o "i"), então este bloco nunca era aplicado.
-    Agora o id é "credenciais" nos dois lugares e ele é o próprio <form>.
-*/
-#credenciais {
-    display: flex;
-    flex-direction: column;
-    /* CORRIGIDO: era align-items: flex-start, que encolhia os campos ao tamanho do conteúdo. Com stretch eles ocupam os 440px */
-    align-items: stretch;
-    gap: 20px;
-}
-
-/*
-    ADICIONADO: o formulário usa 20px entre os campos, mas o Figma tem 24px entre o último campo e o botão.
-    Por isso o botão ganha mais 4px em cima.
-*/
-#credenciais .botao-primario {
-    margin-top: 4px;
-}
-
-/*
-    CORRIGIDO: o antigo #inputs tinha "height: 50px" e guardava os DOIS inputs empilhados.
-    Os campos ficavam espremidos e sobrepostos. Agora cada campo tem o seu bloco (.campo).
-*/
-.campo {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-/* ADICIONADO: estilo dos rótulos "E-mail" e "Senha" (12px, semibold) */
-.rotulo-campo {
-    font-size: var(--texto-base);
-    font-weight: var(--peso-semibold);
-    color: var(--cor-texto);
-}
-
-/*
-    CORRIGIDO: antes a borda ficava no próprio <input> (.style-input), então não cabia o ícone ao lado.
-    Agora a borda, o fundo e o raio ficam na caixa (.caixa-input) e o <input> fica "invisível" dentro dela.
-*/
-.caixa-input {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: 50px;
-    padding: 0 16px;
-    border-radius: var(--raio-padrao);
-    border: 1px solid var(--cor-borda);
-    background: var(--cor-superficie);
-}
-
-/* ADICIONADO: destaque quando o campo está em foco */
-.caixa-input:focus-within {
-    outline: 2px solid var(--cor-roxo);
-    outline-offset: 2px;
-}
-
-.style-input {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
     padding: 0;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    font-family: var(--fonte-principal);
-    font-size: var(--texto-lg);
-    color: var(--cor-texto);
-}
-
-.style-input::placeholder {
-    color: var(--cor-texto-secundario);
-    opacity: 1;
-}
-
-.icone-input {
-    flex: none;
-    width: 18px;
-    height: 18px;
-}
-
-/* ADICIONADO: botão do olho (mostrar/ocultar senha) */
-.botao-icone {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    margin-right: -6px;
-    padding: 0;
-    border: 0;
-    border-radius: 6px;
-    background: transparent;
-    cursor: pointer;
-}
-
-.botao-icone img {
-    width: 18px;
-    height: 18px;
-    opacity: 0.6;
-}
-
-.botao-icone[aria-pressed="true"] img,
-.botao-icone:hover img {
-    opacity: 1;
-}
-
-/* ADICIONADO: linha "Lembrar de mim" + "Esqueci minha senha" (lado a lado, como no Figma) */
-#preferencias {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-/*
-    ADICIONADO: checkbox personalizado. O <input> real fica invisível por cima (continua funcionando
-    com mouse e teclado) e o quadradinho verde com o "check" é o .caixa-selecao.
-*/
-.opcao {
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
     position: relative;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: var(--texto-base);
-    cursor: pointer;
-}
-
-.opcao input {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-}
-
-.caixa-selecao {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    height: 18px;
-    border: 1px solid var(--cor-borda);
-    border-radius: var(--raio-checkbox);
-    background: var(--cor-superficie);
-}
-
-.caixa-selecao img {
-    display: none;
-    width: 13px;
-    height: 13px;
-}
-
-.opcao input:checked + .caixa-selecao {
-    background: var(--cor-primaria);
-    border-color: var(--cor-primaria);
-}
-
-.opcao input:checked + .caixa-selecao img {
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
     display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
 }
-
-.opcao input:focus-visible + .caixa-selecao {
-    outline: 2px solid var(--cor-roxo);
-    outline-offset: 2px;
-}
-
-.link-informacoes {
-    font-size: var(--texto-base);
-    font-weight: var(--peso-semibold);
-    color: var(--cor-primaria-clara);
-    white-space: nowrap;
-}
-
-.link-informacoes:hover {
-    text-decoration: underline;
-}
-
-/* ADICIONADO: o "ou" com as duas linhas. As <hr> não tinham CSS e ficavam uma embaixo da outra */
-#ou {
+@layer utilities {
+  .visible {
+    visibility: visible;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .relative {
+    position: relative;
+  }
+  .top-0 {
+    top: 0px;
+  }
+  .top-0\.5 {
+    top: calc(var(--spacing) * 0.5);
+  }
+  .top-1 {
+    top: var(--spacing);
+  }
+  .top-8 {
+    top: calc(var(--spacing) * 8);
+  }
+  .top-10 {
+    top: calc(var(--spacing) * 10);
+  }
+  .top-23 {
+    top: calc(var(--spacing) * 23);
+  }
+  .top-25 {
+    top: calc(var(--spacing) * 25);
+  }
+  .top-45\.5 {
+    top: calc(var(--spacing) * 45.5);
+  }
+  .top-\[1\.33px\] {
+    top: 1.33px;
+  }
+  .top-\[1\.50px\] {
+    top: 1.50px;
+  }
+  .top-\[1\.63px\] {
+    top: 1.63px;
+  }
+  .top-\[2\.25px\] {
+    top: 2.25px;
+  }
+  .top-\[2\.67px\] {
+    top: 2.67px;
+  }
+  .top-\[2\.71px\] {
+    top: 2.71px;
+  }
+  .top-\[3\.75px\] {
+    top: 3.75px;
+  }
+  .top-\[4\.50px\] {
+    top: 4.50px;
+  }
+  .top-\[4\.67px\] {
+    top: 4.67px;
+  }
+  .left-0 {
+    left: 0px;
+  }
+  .left-0\.5 {
+    left: calc(var(--spacing) * 0.5);
+  }
+  .left-0\.75 {
+    left: calc(var(--spacing) * 0.75);
+  }
+  .left-\[1\.08px\] {
+    left: 1.08px;
+  }
+  .left-\[1\.33px\] {
+    left: 1.33px;
+  }
+  .left-\[1\.50px\] {
+    left: 1.50px;
+  }
+  .left-\[1\.63px\] {
+    left: 1.63px;
+  }
+  .left-\[2\.25px\] {
+    left: 2.25px;
+  }
+  .left-\[3\.75px\] {
+    left: 3.75px;
+  }
+  .flex {
     display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-#ou hr {
-    flex: 1;
+  }
+  .grid {
+    display: grid;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .size-1\.5 {
+    width: calc(var(--spacing) * 1.5);
+    height: calc(var(--spacing) * 1.5);
+  }
+  .size-2\.5 {
+    width: calc(var(--spacing) * 2.5);
+    height: calc(var(--spacing) * 2.5);
+  }
+  .size-3 {
+    width: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 3);
+  }
+  .size-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+    height: calc(var(--spacing) * 3.5);
+  }
+  .size-4 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+  .size-5 {
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 5);
+  }
+  .size-6 {
+    width: calc(var(--spacing) * 6);
+    height: calc(var(--spacing) * 6);
+  }
+  .size-8 {
+    width: calc(var(--spacing) * 8);
+    height: calc(var(--spacing) * 8);
+  }
+  .size-9 {
+    width: calc(var(--spacing) * 9);
+    height: calc(var(--spacing) * 9);
+  }
+  .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+  .h-2\.5 {
+    height: calc(var(--spacing) * 2.5);
+  }
+  .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
+  .h-9 {
+    height: calc(var(--spacing) * 9);
+  }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
+  .h-11 {
+    height: calc(var(--spacing) * 11);
+  }
+  .h-12 {
+    height: calc(var(--spacing) * 12);
+  }
+  .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
+  .h-20 {
+    height: calc(var(--spacing) * 20);
+  }
+  .h-28 {
+    height: calc(var(--spacing) * 28);
+  }
+  .h-32 {
+    height: calc(var(--spacing) * 32);
+  }
+  .h-36 {
+    height: calc(var(--spacing) * 36);
+  }
+  .h-48 {
+    height: calc(var(--spacing) * 48);
+  }
+  .h-px {
     height: 1px;
-    margin: 0;
-    border: 0;
-    background: var(--cor-borda);
-}
-
-#ou p {
-    font-size: var(--texto-sm);
-    color: var(--cor-texto-secundario);
-}
-
-.text-color-green {
-    color: var(--cor-destaque);
-    font-size: var(--texto-md);
-    font-weight: var(--peso-semibold);
-}
-
-.text-color-green:hover {
-    text-decoration: underline;
-}
-
-/* CORRIGIDO: faltava o tamanho (13px) e a cor cinza do "Ainda não tem uma conta?"; o align-self: stretch não tinha efeito aqui */
-#cadastro {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 6px;
-    font-size: var(--texto-md);
-    color: var(--cor-texto-secundario);
-}
-
-/* Informações inferiores */
-
-/* CORRIGIDO: faltavam o alinhamento centralizado, o gap de 12px e o tamanho/cor do texto (11px, cinza-esverdeado) */
-.informacoes {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-2\.5 {
+    width: calc(var(--spacing) * 2.5);
+  }
+  .w-3 {
+    width: calc(var(--spacing) * 3);
+  }
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
+  .w-20 {
+    width: calc(var(--spacing) * 20);
+  }
+  .w-24 {
+    width: calc(var(--spacing) * 24);
+  }
+  .w-28 {
+    width: calc(var(--spacing) * 28);
+  }
+  .w-32 {
+    width: calc(var(--spacing) * 32);
+  }
+  .w-64 {
+    width: calc(var(--spacing) * 64);
+  }
+  .w-80 {
+    width: calc(var(--spacing) * 80);
+  }
+  .w-153 {
+    width: calc(var(--spacing) * 153);
+  }
+  .w-181 {
+    width: calc(var(--spacing) * 181);
+  }
+  .w-full {
     width: 100%;
-    font-size: var(--texto-sm);
-    color: var(--cor-texto-secundario);
-}
-
-/* CORRIGIDO: sem align-items e gap, o cadeado e o texto não ficariam alinhados */
-#texto-informacoes {
-    display: flex;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-row-reverse {
+    flex-direction: row-reverse;
+  }
+  .items-center {
     align-items: center;
-    gap: 6px;
-}
-
-#texto-informacoes img {
-    width: 13px;
-    height: 13px;
-}
-
-#texto-informacoes2 {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .items-start {
     align-items: flex-start;
-    gap: 8px 20px;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-start {
+    justify-content: flex-start;
+  }
+  .gap-0\.75 {
+    gap: calc(var(--spacing) * 0.75);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-1\.25 {
+    gap: calc(var(--spacing) * 1.25);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-3\.5 {
+    gap: calc(var(--spacing) * 3.5);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
+  .gap-6 {
+    gap: calc(var(--spacing) * 6);
+  }
+  .gap-9 {
+    gap: calc(var(--spacing) * 9);
+  }
+  .self-stretch {
+    align-self: stretch;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-\[10px\] {
+    border-radius: 10px;
+  }
+  .rounded-\[999px\] {
+    border-radius: 999px;
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-tl-\[5px\] {
+    border-top-left-radius: 5px;
+  }
+  .rounded-tr-\[5px\] {
+    border-top-right-radius: 5px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-neutral-200 {
+    border-color: var(--color-neutral-200);
+  }
+  .bg-black\/0 {
+    background-color: color-mix(in srgb, #000 0%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 0%, transparent);
+    }
+  }
+  .bg-emerald-500 {
+    background-color: var(--color-emerald-500);
+  }
+  .bg-neutral-50 {
+    background-color: var(--color-neutral-50);
+  }
+  .bg-neutral-200 {
+    background-color: var(--color-neutral-200);
+  }
+  .bg-stone-100 {
+    background-color: var(--color-stone-100);
+  }
+  .bg-stone-200 {
+    background-color: var(--color-stone-200);
+  }
+  .bg-stone-400 {
+    background-color: var(--color-stone-400);
+  }
+  .bg-teal-800 {
+    background-color: var(--color-teal-800);
+  }
+  .bg-violet-800 {
+    background-color: var(--color-violet-800);
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/10 {
+    background-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .px-10 {
+    padding-inline: calc(var(--spacing) * 10);
+  }
+  .py-1\.25 {
+    padding-block: calc(var(--spacing) * 1.25);
+  }
+  .py-8 {
+    padding-block: calc(var(--spacing) * 8);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  .pt-7 {
+    padding-top: calc(var(--spacing) * 7);
+  }
+  .pb-5 {
+    padding-bottom: calc(var(--spacing) * 5);
+  }
+  .pl-3 {
+    padding-left: calc(var(--spacing) * 3);
+  }
+  .pl-16 {
+    padding-left: calc(var(--spacing) * 16);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .font-\[\'IBM_Plex_Mono\'\] {
+    font-family: 'IBM Plex Mono';
+  }
+  .font-\[\'Inter\'\] {
+    font-family: 'Inter';
+  }
+  .font-\[\'Roboto\'\] {
+    font-family: 'Roboto';
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-4xl {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .leading-4 {
+    --tw-leading: calc(var(--spacing) * 4);
+    line-height: calc(var(--spacing) * 4);
+  }
+  .leading-5 {
+    --tw-leading: calc(var(--spacing) * 5);
+    line-height: calc(var(--spacing) * 5);
+  }
+  .leading-6 {
+    --tw-leading: calc(var(--spacing) * 6);
+    line-height: calc(var(--spacing) * 6);
+  }
+  .leading-7 {
+    --tw-leading: calc(var(--spacing) * 7);
+    line-height: calc(var(--spacing) * 7);
+  }
+  .leading-8 {
+    --tw-leading: calc(var(--spacing) * 8);
+    line-height: calc(var(--spacing) * 8);
+  }
+  .leading-10 {
+    --tw-leading: calc(var(--spacing) * 10);
+    line-height: calc(var(--spacing) * 10);
+  }
+  .leading-12\.75 {
+    --tw-leading: calc(var(--spacing) * 12.75);
+    line-height: calc(var(--spacing) * 12.75);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .text-\[\#69776E\] {
+    color: #69776E;
+  }
+  .text-emerald-500 {
+    color: var(--color-emerald-500);
+  }
+  .text-neutral-500 {
+    color: var(--color-neutral-500);
+  }
+  .text-neutral-800 {
+    color: var(--color-neutral-800);
+  }
+  .text-stone-200 {
+    color: var(--color-stone-200);
+  }
+  .text-teal-800 {
+    color: var(--color-teal-800);
+  }
+  .text-teal-950 {
+    color: var(--color-teal-950);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+  .outline-offset-\[-0\.50px\] {
+    outline-offset: -0.50px;
+  }
+  .outline-black\/0 {
+    outline-color: color-mix(in srgb, #000 0%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      outline-color: color-mix(in oklab, var(--color-black) 0%, transparent);
+    }
+  }
+  .outline-emerald-500 {
+    outline-color: var(--color-emerald-500);
+  }
+  .outline-neutral-200 {
+    outline-color: var(--color-neutral-200);
+  }
+  .outline-neutral-500 {
+    outline-color: var(--color-neutral-500);
+  }
+  .outline-teal-950 {
+    outline-color: var(--color-teal-950);
+  }
+  .outline-violet-800 {
+    outline-color: var(--color-violet-800);
+  }
+  .outline-white {
+    outline-color: var(--color-white);
+  }
+  @media (hover: hover) {
+    .hover\:underline:hover {
+      text-decoration-line: underline;
+    }
+  }
 }
-
-#texto-informacoes2 a:hover {
-    text-decoration: underline;
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
 }
-
-/*
-    ADICIONADO: responsivo. O código original não tinha nenhum @media, então em telas menores
-    os dois painéis se esmagavam. O Figma só define a versão de 1440px; abaixo disso o painel se adapta.
-*/
-@media (max-width: 1100px) {
-    #proposta {
-        padding-inline: 40px;
-    }
-
-    #texto-proposta {
-        font-size: clamp(36px, 4.4vw, var(--display-lg));
-    }
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
 }
-
-@media (max-width: 899px) {
-    #conteiner-principal {
-        flex-direction: column;
-    }
-
-    #proposta {
-        flex: none;
-        gap: 16px;
-        padding: 28px 24px;
-    }
-
-    #mensagem-da-marca {
-        padding-top: 0;
-    }
-
-    #texto-proposta {
-        font-size: clamp(30px, 8vw, 40px);
-    }
-
-    .imagem-proposta,
-    #beneficios,
-    .rodape-proposta {
-        display: none;
-    }
-
-    #acesso {
-        padding: 28px 24px;
-    }
-
-    #titulo-form {
-        font-size: var(--titulo-lg);
-    }
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
 }
-
-/* ADICIONADO: respeita quem desativa animações no sistema */
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-outline-style: solid;
     }
+  }
 }

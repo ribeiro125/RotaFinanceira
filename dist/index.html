@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Visão Geral | RotaFinanceira</title>
+
+    <link rel="stylesheet" href="../dist/css/style.css">
+</head>
+
+<body>
+
+    <div class=" flex w-full min-h-screen">
+
+        <!-- MENU LATERAL -->
+        <aside class="flex w-64 min-h-screen px-4 pt-7 pb-5 shrink-0 flex-col justify-between bg-white text-[#69776E]">
+
+            <div class="self-stretch inline-flex flex-col justify-start items-start gap-9 overflow-hidden">
+
+                <div>
+
+                    <img class="flex items-center justify-center w-32 h-20 left-0 " src="../image/logo-principal.png"
+                        alt="RotaFinanceira">
+                    <nav class="self-stretch inline-flex flex-col justify-start items-start gap-9 overflow-hidden">
+
+                        <!-- Visão geral -->
+                        <div
+                            class="self-stretch h-12 px-3 bg-violet-800 rounded-[10px] inline-flex justify-start items-center gap-3 overflow-hidden">
+
+                            <div class="size-5 flex items-center justify-center">
+                                <img src="../image/layout-dashboard.svg" alt="" class="w-5 h-5">
+                            </div>
+
+                            <div class="justify-start text-white text-xs font-semibold font-['Inter'] leading-4">
+                                Visão geral
+                            </div>
+
+                        </div>
+
+
+                        <!-- Gastos -->
+                        <div
+                            class="self-stretch h-12 px-3 bg-black/0 rounded-[10px] inline-flex justify-start items-center gap-3 overflow-hidden">
+
+                            <div class="size-5 flex items-center justify-center">
+                                <img src="../image/receipt.svg" alt="" class="w-5 h-5">
+                            </div>
+
+                            <div class="justify-start text-neutral-500 text-xs font-medium font-['Inter'] leading-4">
+                                Gastos
+                            </div>
+
+                        </div>
+
+
+                        <!-- Planejamento e metas -->
+                        <div
+                            class="self-stretch h-12 px-3 bg-black/0 rounded-[10px] inline-flex justify-start items-center gap-3 overflow-hidden">
+
+                            <div class="size-5 flex items-center justify-center">
+                                <img src="../image/goal.svg" alt="" class="w-5 h-5">
+                            </div>
+
+                            <div class="justify-start text-neutral-500 text-xs font-medium font-['Inter'] leading-4">
+                                Planejamento e metas
+                            </div>
+
+                        </div>
+
+
+                        <!-- Relatórios -->
+                        <div
+                            class="self-stretch h-12 px-3 bg-black/0 rounded-[10px] inline-flex justify-start items-center gap-3 overflow-hidden">
+
+                            <div class="size-5 flex items-center justify-center">
+                                <img src="../image/chart-no-axes-combined.svg" alt="" class="w-5 h-5">
+                            </div>
+
+                            <div class="justify-start text-neutral-500 text-xs font-medium font-['Inter'] leading-4">
+                                Relatórios
+                            </div>
+
+                        </div>
+
+                    </nav>
+
+                </div>
+
+                <div
+                    class="self-stretch p-4 bg-stone-100 rounded-2xl inline-flex flex-col justify-start items-start gap-3 overflow-hidden">
+                    <div class="size-6 relative overflow-hidden">
+                    </div>
+                    <img src="../image/sprout.svg" alt="">
+                    <div
+                        class="self-stretch justify-start text-neutral-800 text-sm font-semibold font-['Inter'] leading-5">
+                        Pequenos passos.<br />Novos caminhos.</div>
+                    <div
+                        class="self-stretch justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                        Dê um destino ao dinheiro que você economiza.</div>
+                    <div
+                        class="justify-start text-emerald-500 text-xs font-semibold font-['Inter'] leading-4 hover:underline">
+                        Ver
+                        minhas metas →</div>
+                </div>
+
+            </div>
+
+            <div class="self-stretch inline-flex flex-col justify-start items-start gap-5 overflow-hidden">
+                <div class="size- pl-3 inline-flex justify-start items-center gap-3 overflow-hidden">
+
+                    <img src="../image/circle-help.svg" alt="">
+                    <div class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-5">Central de
+                        ajuda</div>
+                </div>
+                <div class="self-stretch h-px bg-neutral-200"></div>
+                <div class="self-stretch inline-flex justify-start items-center gap-2.5 overflow-hidden">
+                    <div class="size-9 bg-stone-200 rounded-[999px] flex justify-center items-center overflow-hidden">
+                        <div class="justify-start text-neutral-800 text-xs font-semibold font-['Inter'] leading-4">LC
+                        </div>
+                    </div>
+                    <div class="flex-1 inline-flex flex-col justify-start items-start overflow-hidden">
+                        <div class="justify-start text-neutral-800 text-xs font-semibold font-['Inter'] leading-4">Lucas
+                            Costa</div>
+                        <div class="justify-start text-neutral-500 text-[10px] font-normal font-['Inter'] leading-4">
+                            Perfil demonstrativo
+                        </div>
+                    </div>
+
+                    <div class="size-4 relative overflow-hidden">
+                        <img src="../image/log-out.svg" alt="">
+
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="flex flex-col flex-1 min-h-screen w-full bg-neutral-50">
+
+            <!-- BARRA SUPERIOR -->
+            <header class="grid grid-cols-2 gap-4 w-full h-20 px-6 bg-white border-b border-neutral-200 ">
+
+                <div class="flex items-center justify-start gap-2">
+                    <span>Meu espaço</span>
+                    <span>/</span>
+                    <strong>Visão geral</strong>
+                </div>
+
+                <div class="flex flex-row-reverse items-center justify-start gap-4">
+
+                    <div class="bg-stone-200 size-9 rounded-[999px] flex justify-center items-center overflow-hidden">
+                        LC
+                    </div>
+                    <span class="">
+                        Dados de exemplo · não reais
+                    </span>
+
+                    <button class="botao-notificacao" type="button">
+                        <img src="../image/bell.svg" alt="Notificações">
+                    </button>
+
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTAINER PRINCIPAL: organiza todo o conteúdo da área do dashboard em coluna, com espaçamento interno e entre as seções. -->
+            <div class="self-stretch px-10 py-8 inline-flex flex-col justify-start items-start gap-6 overflow-hidden">
+                <!-- CABEÇALHO: apresenta o título, a mensagem de boas-vindas e os controles do mês/registro de despesa. -->
+                <div class="self-stretch inline-flex justify-start items-center gap-6 overflow-hidden">
+                    <div class="flex-1 inline-flex flex-col justify-start items-start gap-1.5 overflow-hidden">
+                        <div
+                            class="self-stretch justify-start text-neutral-800 text-3xl font-semibold font-['Inter'] leading-10">
+                            Seu mês, com mais clareza.</div>
+                        <div
+                            class="self-stretch justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-5">
+                            Olá, Lucas. Veja como setembro abriu espaço para os seus planos.</div>
+                    </div>
+                    <div class="size- flex justify-start items-center gap-3 overflow-hidden">
+                        <div
+                            class="h-11 px-4 bg-white rounded-[10px] outline  outline-neutral-200 flex justify-center items-center gap-2 overflow-hidden">
+                            <div class="size-4 relative overflow-hidden">
+                                <div>
+                                    <img src="../image/calendar-days.svg" alt="">
+                                </div>
+                            </div>
+                            <div class="justify-start text-teal-950 text-xs font-semibold font-['Inter'] leading-5">
+                                Setembro de 2026</div>
+                        </div>
+                        <div
+                            class="h-11 px-4 bg-violet-800 rounded-[10px] outline  outline-black/0 flex justify-center items-center gap-2 overflow-hidden">
+                            <div class="size-4 relative overflow-hidden">
+                                <div>
+                                    <img class="hover:" src="../image/plus.svg" alt="">
+                                </div>
+                            </div>
+                            <div class="justify-start text-white text-xs font-semibold font-['Inter'] leading-5">
+                                Registrar despesa</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- RESUMO FINANCEIRO: reúne os três indicadores principais do mês: total gasto, despesas fixas e capacidade de poupar. -->
+                <div class="self-stretch inline-flex justify-start items-start gap-5 overflow-hidden">
+                    <div
+                        class="flex-1 p-6 bg-violet-800 rounded-2xl outline  outline-violet-800 inline-flex flex-col justify-start items-start gap-3 overflow-hidden">
+                        <div class="self-stretch inline-flex justify-between items-center overflow-hidden">
+                            <div class="justify-start text-stone-200 text-xs font-normal font-['Inter'] leading-5">Total
+                                gasto em setembro</div>
+                            <div class="size-4 relative overflow-hidden">
+                                <div  >
+                                    <img src="../image/receipt.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="justify-start text-white text-4xl font-semibold font-['Roboto'] leading-12.75">R$
+                            4.800,00</div>
+                        <div class="justify-start text-emerald-500 text-xs font-normal font-['Inter'] leading-4">↘ 7,7%
+                            a menos que agosto · R$ 400,00</div>
+                    </div>
+                    <div
+                        class="flex-1 p-6 bg-white rounded-2xl outline  outline-neutral-200 inline-flex flex-col justify-start items-start gap-3 overflow-hidden">
+                        <div class="self-stretch inline-flex justify-between items-center overflow-hidden">
+                            <div class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-5">
+                                Despesas fixas mensais</div>
+                            <div class="size-4 relative overflow-hidden">
+                                <div
+                                    class="">
+                                    <img src="../image/repeat-2.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="justify-start text-neutral-800 text-4xl font-semibold font-['Roboto'] leading-12.75">
+                            R$ 2.400,00</div>
+                        <div class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">5
+                            despesas · 50% do total gasto</div>
+                    </div>
+                    <div
+                        class="flex-1 p-6 bg-white rounded-2xl outline  outline-neutral-200 inline-flex flex-col justify-start items-start gap-3 overflow-hidden">
+                        <div class="self-stretch inline-flex justify-between items-center overflow-hidden">
+                            <div class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-5">
+                                Capacidade de poupar</div>
+                            <div class="size-4 relative overflow-hidden">
+                                <div
+                                    class="">
+                                    <img src="../image/piggy-bank.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="justify-start text-neutral-800 text-4xl font-semibold font-['Roboto'] leading-12.75">
+                            R$ 2.400,00</div>
+                        <div class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">Renda
+                            de R$ 7.200,00 menos os gastos</div>
+                    </div>
+                </div>
+                <!-- ANÁLISE DO MÊS: à esquerda fica o gráfico comparativo semanal; à direita, a lista de compromissos fixos. -->
+                <div class="self-stretch inline-flex justify-start items-start gap-6 overflow-hidden">
+                    <!-- GRÁFICO DE GASTOS: compara os valores de setembro e agosto por semana e exibe uma observação sobre a economia. -->
+                    <div
+                        class="w-181 p-6 bg-white rounded-2xl outline  outline-neutral-200 inline-flex flex-col justify-start items-start gap-4 overflow-hidden">
+                        <div class="self-stretch inline-flex justify-between items-center overflow-hidden">
+                            <div class="size- inline-flex flex-col justify-start items-start gap-0.75 overflow-hidden">
+                                <div
+                                    class="justify-start text-neutral-800 text-lg font-semibold font-['Inter'] leading-7">
+                                    Como os gastos evoluíram</div>
+                                <div
+                                    class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                    Gastos por semana · setembro versus agosto</div>
+                            </div>
+                            <div class="size- flex justify-start items-center gap-4 overflow-hidden">
+                                <div class="size- flex justify-start items-center gap-1.5 overflow-hidden">
+                                    <div class="size-1.5 bg-teal-800 rounded-full"></div>
+                                    <div
+                                        class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                        Setembro</div>
+                                </div>
+                                <div class="size- flex justify-start items-center gap-1.5 overflow-hidden">
+                                    <div class="size-1.5 bg-stone-400 rounded-full"></div>
+                                    <div
+                                        class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                        Agosto</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="self-stretch flex flex-col justify-start items-start gap-3 overflow-hidden">
+                            <div class="self-stretch h-48 inline-flex justify-start items-start gap-4">
+                                <div class="w-12 h-48 relative inline-flex flex-col justify-start items-start">
+                                    <div
+                                        class="w-12 left-0 top-8 absolute justify-start text-neutral-500 text-[10px] font-normal font-['IBM_Plex_Mono']">
+                                        2.500</div>
+                                    <div
+                                        class="w-12 left-0 top-23 absolute justify-start text-neutral-500 text-[10px] font-normal font-['IBM_Plex_Mono']">
+                                        1.500</div>
+                                    <div
+                                        class="w-12 left-0 top-45.5 absolute justify-start text-neutral-500 text-[10px] font-normal font-['IBM_Plex_Mono']">
+                                        0</div>
+                                </div>
+                                <div
+                                    class="flex-1 h-48 relative border-b border-neutral-200 flex justify-between items-end overflow-hidden">
+                                    <div class="w-153 h-px left-0 top-10 absolute bg-stone-100"></div>
+                                    <div class="w-153 h-px left-0 top-25 absolute bg-stone-100"></div>
+                                    <div
+                                        class="w-24 inline-flex flex-col justify-start items-center gap-2 overflow-hidden">
+                                        <div
+                                            class="justify-start text-teal-800 text-[10px] font-semibold font-['IBM_Plex_Mono'] leading-4">
+                                            R$ 1.920</div>
+                                        <div class="h-36 inline-flex justify-start items-end gap-1.5 overflow-hidden">
+                                            <div class="w-6 h-32 bg-stone-400 rounded-tl-[5px] rounded-tr-[5px]"></div>
+                                            <div class="w-6 h-28 bg-teal-800 rounded-tl-[5px] rounded-tr-[5px]"></div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="w-24 inline-flex flex-col justify-start items-center gap-2 overflow-hidden">
+                                        <div
+                                            class="justify-start text-teal-800 text-[10px] font-semibold font-['IBM_Plex_Mono'] leading-4">
+                                            R$ 330</div>
+                                        <div class="h-36 inline-flex justify-start items-end gap-1.5 overflow-hidden">
+                                            <div class="w-6 h-7 bg-stone-400 rounded-tl-[5px] rounded-tr-[5px]"></div>
+                                            <div class="w-6 h-5 bg-teal-800 rounded-tl-[5px] rounded-tr-[5px]"></div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="w-24 inline-flex flex-col justify-start items-center gap-2 overflow-hidden">
+                                        <div
+                                            class="justify-start text-teal-800 text-[10px] font-semibold font-['IBM_Plex_Mono'] leading-4">
+                                            R$ 500</div>
+                                        <div class="h-36 inline-flex justify-start items-end gap-1.5 overflow-hidden">
+                                            <div class="w-6 h-10 bg-stone-400 rounded-tl-[5px] rounded-tr-[5px]"></div>
+                                            <div class="w-6 h-7 bg-teal-800 rounded-tl-[5px] rounded-tr-[5px]"></div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="w-24 inline-flex flex-col justify-start items-center gap-2 overflow-hidden">
+                                        <div
+                                            class="justify-start text-teal-800 text-[10px] font-semibold font-['IBM_Plex_Mono'] leading-4">
+                                            R$ 2.050</div>
+                                        <div class="h-36 inline-flex justify-start items-end gap-1.5 overflow-hidden">
+                                            <div class="w-6 h-28 bg-stone-400 rounded-tl-[5px] rounded-tr-[5px]"></div>
+                                            <div class="w-6 h-32 bg-teal-800 rounded-tl-[5px] rounded-tr-[5px]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="self-stretch pl-16 inline-flex justify-between items-start overflow-hidden">
+                                <div
+                                    class="w-24 text-center justify-start text-neutral-500 text-[10px] font-normal font-['Inter'] leading-4">
+                                    01–07 set</div>
+                                <div
+                                    class="w-24 text-center justify-start text-neutral-500 text-[10px] font-normal font-['Inter'] leading-4">
+                                    08–14 set</div>
+                                <div
+                                    class="w-24 text-center justify-start text-neutral-500 text-[10px] font-normal font-['Inter'] leading-4">
+                                    15–21 set</div>
+                                <div
+                                    class="w-24 text-center justify-start text-neutral-500 text-[10px] font-normal font-['Inter'] leading-4">
+                                    22–30 set</div>
+                            </div>
+                        </div>
+                        <div
+                            class="self-stretch p-3 bg-stone-100 rounded-lg inline-flex justify-start items-center gap-2.5 overflow-hidden">
+                            <div class="size-4 relative overflow-hidden">
+                                <div
+                                    class="w-3.5 h-1.5 left-[1.33px] top-[4.67px] absolute outline  outline-offset-[-0.50px] outline-teal-950">
+                                </div>
+                            </div>
+                            <div
+                                class="flex-1 justify-start text-teal-800 text-xs font-normal font-['Inter'] leading-4">
+                                Você gastou R$ 400,00 a menos. Esse valor pode aproximar uma meta.</div>
+                        </div>
+                    </div>
+                    <!-- COMPROMISSOS DO MÊS: mostra as cinco despesas fixas e soma seus valores. -->
+                    <div
+                        class="flex-1 p-6 bg-white rounded-2xl outline  outline-neutral-200 inline-flex flex-col justify-start items-start gap-3.5 overflow-hidden">
+                        <div class="self-stretch inline-flex justify-between items-center overflow-hidden">
+                            <div class="justify-start text-neutral-800 text-lg font-semibold font-['Inter'] leading-7">
+                                Compromissos do mês</div>
+                            <div class="size-4 relative overflow-hidden">
+                                <div
+                                    class="w-3.5 h-2 left-[1.50px] top-[4.50px] absolute outline  outline-offset-[-0.50px] outline-neutral-500">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">Valores
+                            mensais das 5 despesas fixas</div>
+                        <div class="self-stretch flex flex-col justify-start items-start gap-3 overflow-hidden">
+                            <div class="self-stretch inline-flex justify-between items-start overflow-hidden">
+                                <div
+                                    class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                    Aluguel</div>
+                                <div
+                                    class="justify-start text-neutral-800 text-xs font-semibold font-['Roboto'] leading-4">
+                                    R$ 1.800,00</div>
+                            </div>
+                            <div class="self-stretch inline-flex justify-between items-start overflow-hidden">
+                                <div
+                                    class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                    Energia elétrica</div>
+                                <div
+                                    class="justify-start text-neutral-800 text-xs font-semibold font-['Roboto'] leading-4">
+                                    R$ 180,00</div>
+                            </div>
+                            <div class="self-stretch inline-flex justify-between items-start overflow-hidden">
+                                <div
+                                    class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                    Internet</div>
+                                <div
+                                    class="justify-start text-neutral-800 text-xs font-semibold font-['Roboto'] leading-4">
+                                    R$ 120,00</div>
+                            </div>
+                            <div class="self-stretch inline-flex justify-between items-start overflow-hidden">
+                                <div
+                                    class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                    Academia</div>
+                                <div
+                                    class="justify-start text-neutral-800 text-xs font-semibold font-['Roboto'] leading-4">
+                                    R$ 150,00</div>
+                            </div>
+                            <div class="self-stretch inline-flex justify-between items-start overflow-hidden">
+                                <div
+                                    class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                    Assinaturas digitais</div>
+                                <div
+                                    class="justify-start text-neutral-800 text-xs font-semibold font-['Roboto'] leading-4">
+                                    R$ 150,00</div>
+                            </div>
+                        </div>
+                        <div class="self-stretch h-px bg-neutral-200"></div>
+                        <div class="self-stretch inline-flex justify-between items-start overflow-hidden">
+                            <div class="justify-start text-neutral-800 text-xs font-semibold font-['Inter'] leading-4">
+                                Total mensal</div>
+                            <div
+                                class="justify-start text-neutral-800 text-base font-semibold font-['Roboto'] leading-6">
+                                R$ 2.400,00</div>
+                        </div>
+                        <div class="justify-start text-emerald-500 text-xs font-semibold font-['Inter'] leading-4">
+                            Gerenciar despesas fixas →</div>
+                    </div>
+                </div>
+                <!-- PARTE INFERIOR DO DASHBOARD: contém a tabela de despesas recentes e o cartão de acompanhamento de uma meta. -->
+                <div class="self-stretch inline-flex justify-start items-start gap-6 overflow-hidden">
+                    <!-- DESPESAS RECENTES: apresenta os lançamentos com descrição, categoria, data, forma de pagamento e valor. -->
+                    <div
+                        class="w-181 p-5 bg-white rounded-2xl outline  outline-neutral-200 inline-flex flex-col justify-start items-start gap-4 overflow-hidden">
+                        <div class="self-stretch inline-flex justify-between items-center overflow-hidden">
+                            <div class="justify-start text-neutral-800 text-lg font-semibold font-['Inter'] leading-7">
+                                Despesas recentes</div>
+                            <div class="justify-start text-emerald-500 text-xs font-semibold font-['Inter'] leading-4 hover:underline">
+                                Ver todos os gastos →</div>
+                        </div>
+                        <div class="self-stretch flex flex-col justify-start items-start overflow-hidden">
+                            <div
+                                class="self-stretch h-9 px-4 bg-stone-100 inline-flex justify-start items-center gap-3 overflow-hidden">
+                                <div
+                                    class="flex-1 justify-start text-neutral-500 text-xs font-semibold font-['Inter'] leading-4">
+                                    Despesa</div>
+                                <div
+                                    class="w-20 justify-start text-neutral-500 text-xs font-semibold font-['Inter'] leading-4">
+                                    Data</div>
+                                <div
+                                    class="w-16 justify-start text-neutral-500 text-xs font-semibold font-['Inter'] leading-4">
+                                    Pagamento</div>
+                                <div
+                                    class="w-28 text-right justify-start text-neutral-500 text-xs font-semibold font-['Inter'] leading-4">
+                                    Valor</div>
+                            </div>
+                            <div
+                                class="self-stretch h-16 px-4 border-b border-neutral-200 inline-flex justify-start items-center gap-3 overflow-hidden">
+                                <div class="flex-1 flex justify-start items-center gap-3 overflow-hidden">
+                                    <div
+                                        class="size-8 bg-stone-100 rounded-lg flex justify-center items-center overflow-hidden">
+                                        <div class="size-4 relative overflow-hidden">
+                                            <div
+                                                class="">
+                                                <img src="../image/shopping-basket.svg" alt="Shopping Cart">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 inline-flex flex-col justify-start items-start overflow-hidden">
+                                        <div
+                                            class="self-stretch justify-start text-neutral-800 text-xs font-medium font-['Inter'] leading-4">
+                                            Supermercado</div>
+                                        <div
+                                            class="justify-start text-neutral-500 text-[10px] font-normal font-['Inter'] leading-4">
+                                            Alimentação</div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-20 justify-start text-neutral-500 text-xs font-normal font-['IBM_Plex_Mono'] leading-4">
+                                    30/09/2026</div>
+                                <div class="w-16 flex justify-start items-center gap-1.25 overflow-hidden">
+                                    <div class="size-3 relative overflow-hidden">
+                                        <div
+                                            class="">
+                                            <img src="../image/credit-card.svg" alt="Cartao de Crédito">
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                        Cartão</div>
+                                </div>
+                                <div
+                                    class="w-28 text-right justify-start text-neutral-800 text-xs font-semibold font-['Roboto'] leading-4">
+                                    R$ 820,00</div>
+                            </div>
+                            <div
+                                class="self-stretch h-16 px-4 border-b border-neutral-200 inline-flex justify-start items-center gap-3 overflow-hidden">
+                                <div class="flex-1 flex justify-start items-center gap-3 overflow-hidden">
+                                    <div
+                                        class="size-8 bg-stone-100 rounded-lg flex justify-center items-center overflow-hidden">
+                                        <div class="size-4 relative overflow-hidden">
+                                            <div
+                                                class="">
+                                                <img src="../image/fuel.svg" alt="combustível">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 inline-flex flex-col justify-start items-start overflow-hidden">
+                                        <div
+                                            class="self-stretch justify-start text-neutral-800 text-xs font-medium font-['Inter'] leading-4">
+                                            Combustível</div>
+                                        <div
+                                            class="justify-start text-neutral-500 text-[10px] font-normal font-['Inter'] leading-4">
+                                            Transporte</div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-20 justify-start text-neutral-500 text-xs font-normal font-['IBM_Plex_Mono'] leading-4">
+                                    28/09/2026</div>
+                                <div class="w-16 flex justify-start items-center gap-1.25 overflow-hidden">
+                                    <div class="size-3 relative overflow-hidden">
+                                        <div
+                                            class="">
+                                            <img src="../image/credit-card.svg" alt="Cartao de Crédito">
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                        Cartão</div>
+                                </div>
+                                <div
+                                    class="w-28 text-right justify-start text-neutral-800 text-xs font-semibold font-['Roboto'] leading-4">
+                                    R$ 400,00</div>
+                            </div>
+                            <div
+                                class="self-stretch h-16 px-4 border-b border-neutral-200 inline-flex justify-start items-center gap-3 overflow-hidden">
+                                <div class="flex-1 flex justify-start items-center gap-3 overflow-hidden">
+                                    <div
+                                        class="size-8 bg-stone-100 rounded-lg flex justify-center items-center overflow-hidden">
+                                        <div class="size-4 relative overflow-hidden">
+                                            <div
+                                                class="w-3.5 h-3 left-[1.33px] top-0.5 absolute outline  outline-offset-[-0.50px] outline-teal-950">
+                                                <img src="../image/book-open.svg" alt="Educação">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 inline-flex flex-col justify-start items-start overflow-hidden">
+                                        <div
+                                            class="self-stretch justify-start text-neutral-800 text-xs font-medium font-['Inter'] leading-4">
+                                            Curso de atualização</div>
+                                        <div
+                                            class="justify-start text-neutral-500 text-[10px] font-normal font-['Inter'] leading-4">
+                                            Educação</div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-20 justify-start text-neutral-500 text-xs font-normal font-['IBM_Plex_Mono'] leading-4">
+                                    26/09/2026</div>
+                                <div class="w-16 flex justify-start items-center gap-1.25 overflow-hidden">
+                                    <div class="size-3 relative overflow-hidden">
+                                        <div>
+                                            <img src="../image/qr-code.svg" alt="Pix">
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                        Pix</div>
+                                </div>
+                                <div
+                                    class="w-28 text-right justify-start text-neutral-800 text-xs font-semibold font-['Roboto'] leading-4">
+                                    R$ 400,00</div>
+                            </div>
+                            <div
+                                class="self-stretch h-16 px-4 border-b border-neutral-200 inline-flex justify-start items-center gap-3 overflow-hidden">
+                                <div class="flex-1 flex justify-start items-center gap-3 overflow-hidden">
+                                    <div
+                                        class="size-8 bg-stone-100 rounded-lg flex justify-center items-center overflow-hidden">
+                                        <div class="size-4 relative overflow-hidden">
+                                            <div
+                                                >
+                                                <img src="../image/utensils.svg" alt="Restaurante">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 inline-flex flex-col justify-start items-start overflow-hidden">
+                                        <div
+                                            class="self-stretch justify-start text-neutral-800 text-xs font-medium font-['Inter'] leading-4">
+                                            Restaurante</div>
+                                        <div
+                                            class="justify-start text-neutral-500 text-[10px] font-normal font-['Inter'] leading-4">
+                                            Alimentação</div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-20 justify-start text-neutral-500 text-xs font-normal font-['IBM_Plex_Mono'] leading-4">
+                                    24/09/2026</div>
+                                <div class="w-16 flex justify-start items-center gap-1.25 overflow-hidden">
+                                    <div class="size-3 relative overflow-hidden">
+                                        <div
+                                            class="size-2.5 left-[1.63px] top-[1.63px] absolute outline  outline-offset-[-0.50px] outline-neutral-500">
+                                            <img src="../image/qr-code.svg" alt="Pix">
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                                        Pix</div>
+                                </div>
+                                <div
+                                    class="w-28 text-right justify-start text-neutral-800 text-xs font-semibold font-['Roboto'] leading-4">
+                                    R$ 400,00 </div>
+                            </div>
+                        </div>
+                        <div class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">4 dos
+                            12 registros de setembro · todos já incluídos no total do mês</div>
+                    </div>
+                    <!-- CARTÃO DE META: exibe o objetivo financeiro, o valor acumulado, o percentual concluído e o prazo. -->
+                    <div
+                        class="flex-1 p-6 bg-violet-800 rounded-2xl inline-flex flex-col justify-start items-start gap-4 overflow-hidden">
+                        <div class="self-stretch inline-flex justify-between items-center overflow-hidden">
+                            <div class="justify-start text-emerald-500 text-xs font-semibold font-['Inter'] leading-4">
+                                SEU PRÓXIMO DESTINO</div>
+                            <div class="size-6 relative overflow-hidden">
+                                <div>
+                                    <img src="../image/bike.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="justify-start text-white text-xl font-medium font-['Inter'] leading-8">Minha
+                            primeira moto</div>
+                        <div class="self-stretch inline-flex justify-between items-center overflow-hidden">
+                            <div class="justify-start text-white text-xl font-semibold font-['Roboto'] leading-8">R$
+                                7.200,00</div>
+                            <div
+                                class="size- px-2.5 py-1.25 bg-emerald-500 rounded-[999px] flex justify-start items-center gap-1.25 overflow-hidden">
+                                <div class="justify-start text-teal-950 text-xs font-semibold font-['Inter'] leading-4">
+                                    40% alcançado</div>
+                            </div>
+                        </div>
+                        <div
+                            class="w-80 h-2 relative bg-white/10 rounded-[999px] inline-flex justify-start items-start overflow-hidden">
+                            <div class="w-32 h-2 left-0 top-0 absolute bg-emerald-500 rounded-[999px]"></div>
+                        </div>
+                        <div class="justify-start text-stone-200 text-xs font-normal font-['Inter'] leading-4">de R$
+                            18.000,00 · até 30/09/2027</div>
+                        <div class="self-stretch h-px bg-neutral-200"></div>
+                        <div
+                            class="self-stretch justify-start text-stone-200 text-xs font-normal font-['Inter'] leading-4">
+                            Com R$ 900,00 por mês, a moto fica mais perto. A meta da escola também está a caminho.</div>
+                        <div class="justify-start text-emerald-500 text-xs font-semibold font-['Inter'] leading-4 hover:underline">
+                            Acompanhar minhas metas →</div>
+                    </div>
+                </div>
+                <!-- RODAPÉ: apresenta a identificação do projeto e uma observação sobre a moeda dos valores. -->
+                <div class="self-stretch pt-2 inline-flex justify-between items-start overflow-hidden">
+                    <div class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">
+                        RotaFinanceira · Mais clareza para o seu próximo passo.</div>
+                    <div class="justify-start text-neutral-500 text-xs font-normal font-['Inter'] leading-4">Valores em
+                        reais (R$)</div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
